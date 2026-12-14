@@ -29,7 +29,9 @@ describe('matchDenylist — el gate real de escritura (ADR-040)', () => {
     expect(
       matchDenylist('https://www2.sii.cl/carpetatributaria/generarcteregular', 'Continuar'),
     ).not.toBeNull();
-    expect(matchDenylist('https://www2.sii.cl/carpetatributaria/cteregular', 'Anular')).not.toBeNull();
+    expect(
+      matchDenylist('https://www2.sii.cl/carpetatributaria/cteregular', 'Anular'),
+    ).not.toBeNull();
     // La consulta de solo lectura del mismo módulo (ADR-033) NO debe bloquearse.
     expect(
       matchDenylist('https://www2.sii.cl/app/cte-api-carpetatributaria', 'Ver historial'),
@@ -61,16 +63,25 @@ describe('matchDenylist — el gate real de escritura (ADR-040)', () => {
   });
 
   it('NO bloquea superficies de lectura ya validadas del proyecto', () => {
-    expect(matchDenylist('https://www4.sii.cl/rfiInternet/?opcionPagina=ConsultaGiros', 'Consultar giros')).toBeNull();
+    expect(
+      matchDenylist(
+        'https://www4.sii.cl/rfiInternet/?opcionPagina=ConsultaGiros',
+        'Consultar giros',
+      ),
+    ).toBeNull();
     expect(matchDenylist('https://misiir.sii.cl/cgi_misii/siihome.cgi', 'Mi SII')).toBeNull();
-    expect(matchDenylist('https://www2.sii.cl/app/djconsulta/77777777/recurso/v1/dj/estado', 'Ver DJ')).toBeNull();
+    expect(
+      matchDenylist('https://www2.sii.cl/app/djconsulta/77777777/recurso/v1/dj/estado', 'Ver DJ'),
+    ).toBeNull();
   });
 
   it('bloquea el logout (termina la sesión que el crawler necesita)', () => {
     expect(
       matchDenylist('https://zeusr.sii.cl/cgi_AUT2000/autTermino.cgi', 'Salir'),
     ).not.toBeNull();
-    expect(matchDenylist('https://misiir.sii.cl/cgi_misii/siihome.cgi', 'Cerrar sesión')).not.toBeNull();
+    expect(
+      matchDenylist('https://misiir.sii.cl/cgi_misii/siihome.cgi', 'Cerrar sesión'),
+    ).not.toBeNull();
   });
 
   it('cada entrada del denylist tiene al menos un patrón (url o texto) y una cita', () => {

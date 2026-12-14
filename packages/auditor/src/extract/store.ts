@@ -116,8 +116,10 @@ export function memoryExtractionStore(): ExtractionStore {
     },
     async referencedArtifacts() {
       const referenced = new Set<string>();
-      for (const rows of records.values()) for (const r of rows) referenced.add(r.provenance.artifact);
-      for (const rows of failures.values()) for (const f of rows) referenced.add(f.provenance.artifact);
+      for (const rows of records.values())
+        for (const r of rows) referenced.add(r.provenance.artifact);
+      for (const rows of failures.values())
+        for (const f of rows) referenced.add(f.provenance.artifact);
       return referenced;
     },
   };

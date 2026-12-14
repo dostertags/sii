@@ -238,7 +238,11 @@ function hasNextPage(html: string): boolean {
 function sumTotales(a: BpstTotales, b: BpstTotales): BpstTotales {
   const add = (x: number | null, y: number | null): number | null =>
     x === null && y === null ? null : (x ?? 0) + (y ?? 0);
-  return { brutos: add(a.brutos, b.brutos), retenidos: add(a.retenidos, b.retenidos), pagado: add(a.pagado, b.pagado) };
+  return {
+    brutos: add(a.brutos, b.brutos),
+    retenidos: add(a.retenidos, b.retenidos),
+    pagado: add(a.pagado, b.pagado),
+  };
 }
 
 /** A non-report / cross-RUT page has neither the expected title text nor a `(*)Totales`

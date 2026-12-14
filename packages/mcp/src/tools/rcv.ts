@@ -3,13 +3,7 @@
 // zod input schemas (ADR-011) — the SDK derives the protocol JSON Schema.
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import {
-  rcvList,
-  rcvListAll,
-  rcvSummary,
-  type RcvSide,
-  type Runtime,
-} from '@dostertags/sii-core';
+import { rcvList, rcvListAll, rcvSummary, type RcvSide, type Runtime } from '@dostertags/sii-core';
 import { toolText } from '../tool-helpers.js';
 
 const sideOf = (venta?: boolean): RcvSide => (venta ? 'VENTA' : 'COMPRA');

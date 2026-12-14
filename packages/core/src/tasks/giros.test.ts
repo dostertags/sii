@@ -58,7 +58,9 @@ function makeRuntime(aniosConGiro: readonly string[]): Runtime {
       return JSON.stringify({
         tabla: true,
         conteo: hasRow ? '1' : '0',
-        rows: hasRow ? [['Consulta Giros'], HEADERS, rowFor(lastAnio)] : [['Consulta Giros'], HEADERS],
+        rows: hasRow
+          ? [['Consulta Giros'], HEADERS, rowFor(lastAnio)]
+          : [['Consulta Giros'], HEADERS],
       });
     }
     throw new Error('expresión inesperada');

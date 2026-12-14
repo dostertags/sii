@@ -59,6 +59,8 @@ describe('sii carpeta historial command (fake runtime, no SII)', () => {
   });
 
   it('carpeta historial requires a session (NotAuthenticated)', async () => {
-    await expect(run(makeRuntime(), 'carpeta', 'historial')).rejects.toBeInstanceOf(NotAuthenticatedError);
+    await expect(run(makeRuntime(), 'carpeta', 'historial')).rejects.toBeInstanceOf(
+      NotAuthenticatedError,
+    );
   });
 });

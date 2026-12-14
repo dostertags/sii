@@ -8,7 +8,10 @@ const datos = (): unknown => ({
 
 const FIXTURES: Record<string, unknown> = {
   '112': {
-    contribuyente: { razonSocial: 'MI EMPRESA SPA', fechaInicioActividades: '2019-06-19 00:00:00.0' },
+    contribuyente: {
+      razonSocial: 'MI EMPRESA SPA',
+      fechaInicioActividades: '2019-06-19 00:00:00.0',
+    },
     actEcos: [],
     timbrajes: [],
     socios: [{ rut: 22222222, razonSocial: 'SOCIO SECRETO' }],
@@ -19,7 +22,9 @@ const FIXTURES: Record<string, unknown> = {
     estado: 'Cumple sus obligaciones tributarias',
     atributos: [{ atrCodigo: 'DQDT', cumple: 'NO', titulo: 'No tener denuncias' }],
   },
-  '22': { atributos: [{ atrCodigo: 'M14A', descAtrCodigo: 'REGIMEN GENERAL SEMI INTEGRADO (14A)' }] },
+  '22': {
+    atributos: [{ atrCodigo: 'M14A', descAtrCodigo: 'REGIMEN GENERAL SEMI INTEGRADO (14A)' }],
+  },
 };
 
 function makeRuntime(): Runtime {
@@ -32,7 +37,8 @@ function makeRuntime(): Runtime {
       restoreSession: {
         landingUrl: HOSTS.miSii,
         evaluate: datos,
-        requestForm: (_url, options) => JSON.stringify(FIXTURES[options?.form?.['opc'] ?? ''] ?? {}),
+        requestForm: (_url, options) =>
+          JSON.stringify(FIXTURES[options?.form?.['opc'] ?? ''] ?? {}),
       },
     }),
   };

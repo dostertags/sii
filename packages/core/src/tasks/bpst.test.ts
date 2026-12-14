@@ -30,7 +30,12 @@ const ROW = `<tr>
 <td><div align="right"><font class="reporte">256.500\n</font></div></td>
 </tr>`;
 
-function reportBody(rows: string, totals = '300.000', totalsR = '43.500', totalsP = '256.500'): string {
+function reportBody(
+  rows: string,
+  totals = '300.000',
+  totalsR = '43.500',
+  totalsP = '256.500',
+): string {
   return `<html><head><title>Boleta de Prestaci&oacute;n de Servicios de Terceros Electr&oacute;nica</title></head>
 <body>
 INFORME BTE's EMITIDAS

@@ -17,7 +17,9 @@ export function registerSituacion(program: Command, runtime: Runtime): void {
         const p = res.perfil;
         out(`Situación tributaria — ${fmtRut(res.rut)}`);
         out(`  ${p.razonSocial ?? '—'}`);
-        out(`  ${p.tipoContribuyente ?? '—'}${p.subtipoContribuyente ? ` · ${p.subtipoContribuyente}` : ''}`);
+        out(
+          `  ${p.tipoContribuyente ?? '—'}${p.subtipoContribuyente ? ` · ${p.subtipoContribuyente}` : ''}`,
+        );
         out(`  Segmento: ${p.segmento ?? '—'}`);
         out(`  Inicio de actividades: ${p.fechaInicioActividades ?? '—'}`);
         if (p.fechaTerminoGiro) out(`  ⚠ Término de giro: ${p.fechaTerminoGiro}`);

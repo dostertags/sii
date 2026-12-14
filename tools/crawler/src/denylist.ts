@@ -60,7 +60,8 @@ export const WRITE_DENYLIST: readonly DenylistEntry[] = [
     // Toda la app se evita navegar (no solo el botón) — es donde viven esas acciones (ADR-036).
     patronUrl: /registrorechazodtej6ui/i,
     patronTexto: /\b(aceptar|reclamar)\b/i,
-    fuente: 'ESTADO-CONSOLIDADO §4.3: "Aceptar/reclamar un DTE" — acciones en registrorechazodtej6ui',
+    fuente:
+      'ESTADO-CONSOLIDADO §4.3: "Aceptar/reclamar un DTE" — acciones en registrorechazodtej6ui',
   },
   {
     nombre: 'Ingresar correo de notificaciones',

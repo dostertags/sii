@@ -10,9 +10,7 @@ const PERFIL = {
   contribuyente: { razonSocial: 'MI EMPRESA SPA' },
   actEcos: [],
   timbrajes: [],
-  socios: [
-    { rut: '22222222', dv: '2', razonSocial: 'SOCIO SECRETO SPA', vigente: 'S' },
-  ],
+  socios: [{ rut: '22222222', dv: '2', razonSocial: 'SOCIO SECRETO SPA', vigente: 'S' }],
   representantes: [],
   direcciones: [{ calle: 'CALLE SECRETA 123', rutPropietario: '44444444', dvPropietario: '4' }],
 };

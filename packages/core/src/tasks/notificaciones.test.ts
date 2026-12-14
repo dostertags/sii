@@ -134,7 +134,11 @@ describe('notificacionesDetalle (fakes, no SII)', () => {
     const rt = makeRuntime({ '42': DETAIL_BODY });
     await seed(rt);
 
-    const res = await notificacionesDetalle(rt, { categoria: 'correspondencia', id: 5790241, tipo: '4' });
+    const res = await notificacionesDetalle(rt, {
+      categoria: 'correspondencia',
+      id: 5790241,
+      tipo: '4',
+    });
 
     expect(res).toMatchObject({ id: 5790241, tipo: '4', to: 'contacto@empresa.cl' });
     const a = entries(rt).at(-1)!;

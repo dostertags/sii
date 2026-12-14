@@ -133,8 +133,20 @@ describe('rentaAnual composite (fakes, no SII)', () => {
     const conBorrador = {
       metaData: { errors: [] },
       data: [
-        { estadoDeclaracionId: 5, estado: 'Guardada', folio: 0, declFechaCreacion: '10/02/2025', monto: 999999 },
-        { estadoDeclaracionId: 1, estado: 'Vigente', folio: 1234, declFechaCreacion: '12/02/2025', monto: 500000 },
+        {
+          estadoDeclaracionId: 5,
+          estado: 'Guardada',
+          folio: 0,
+          declFechaCreacion: '10/02/2025',
+          monto: 999999,
+        },
+        {
+          estadoDeclaracionId: 1,
+          estado: 'Vigente',
+          folio: 1234,
+          declFechaCreacion: '12/02/2025',
+          monto: 500000,
+        },
       ],
     };
     const rt = makeRuntime({ estados: { '202501': conBorrador } });

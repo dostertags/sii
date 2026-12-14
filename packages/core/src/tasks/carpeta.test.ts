@@ -106,6 +106,9 @@ describe('carpetaTributariaHistorial (fakes, no SII)', () => {
     const rt = makeRuntime({});
 
     await expect(carpetaTributariaHistorial(rt, {})).rejects.toThrow(NotAuthenticatedError);
-    expect(entries(rt).at(-1)).toMatchObject({ action: 'carpeta_tributaria_historial', result: 'failed' });
+    expect(entries(rt).at(-1)).toMatchObject({
+      action: 'carpeta_tributaria_historial',
+      result: 'failed',
+    });
   });
 });

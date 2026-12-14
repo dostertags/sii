@@ -44,7 +44,11 @@ function makeCrawlRuntime(visitOrder: readonly string[]): Runtime {
 }
 
 async function seed(rt: Runtime): Promise<void> {
-  await writeSession(rt.store, { rut: '11111111-1', cookies: ['c'], savedAt: '2026-08-05T12:00:00Z' });
+  await writeSession(rt.store, {
+    rut: '11111111-1',
+    cookies: ['c'],
+    savedAt: '2026-08-05T12:00:00Z',
+  });
 }
 
 describe('crawl — motor de reconocimiento (ADR-040)', () => {
@@ -90,7 +94,11 @@ describe('crawl — motor de reconocimiento (ADR-040)', () => {
 
     expect(res.paginas.some((p) => p.url === PAGO_GIRO)).toBe(false);
     expect(res.omitidos).toContainEqual(
-      expect.objectContaining({ href: PAGO_GIRO, razon: 'denylist', denylistNombre: 'Pagar giros' }),
+      expect.objectContaining({
+        href: PAGO_GIRO,
+        razon: 'denylist',
+        denylistNombre: 'Pagar giros',
+      }),
     );
   });
 
@@ -177,7 +185,11 @@ describe('crawl — motor de reconocimiento (ADR-040)', () => {
     const rt = makeCrawlRuntime([HOME]);
 
     await expect(
-      crawl(rt, { semillas: [HOME], maxPaginas: 1, maxProfundidad: 1, paceMs: 0, resumirConLlm: false }, null),
+      crawl(
+        rt,
+        { semillas: [HOME], maxPaginas: 1, maxProfundidad: 1, paceMs: 0, resumirConLlm: false },
+        null,
+      ),
     ).rejects.toBeInstanceOf(NotAuthenticatedError);
   });
 });

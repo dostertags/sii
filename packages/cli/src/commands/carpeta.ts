@@ -2,7 +2,11 @@
 // tasks (ADR-003). READ ONLY: historial of already-issued dossiers, never generation/anulación.
 // SESSION-KEYED: reads the session principal; no `--rut`.
 import type { Command } from 'commander';
-import { carpetaTributariaHistorial, formatRut as fmtRut, type Runtime } from '@dostertags/sii-core';
+import {
+  carpetaTributariaHistorial,
+  formatRut as fmtRut,
+  type Runtime,
+} from '@dostertags/sii-core';
 import { emit, out } from '../io.js';
 
 export function registerCarpeta(program: Command, runtime: Runtime): void {
@@ -20,7 +24,9 @@ export function registerCarpeta(program: Command, runtime: Runtime): void {
     .action(async (opts: { anio?: string }) => {
       const res = await carpetaTributariaHistorial(runtime, opts.anio ? { anio: opts.anio } : {});
       emit(res, () => {
-        out(`Carpetas Tributarias Regulares (${res.anio ?? 'todos los años'}) — ${fmtRut(res.rut)}`);
+        out(
+          `Carpetas Tributarias Regulares (${res.anio ?? 'todos los años'}) — ${fmtRut(res.rut)}`,
+        );
         if (res.items.length === 0) {
           out('Sin carpetas tributarias generadas.');
         }

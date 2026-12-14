@@ -71,7 +71,9 @@ export async function fetchInformeBancario(
   try {
     raw = JSON.parse(res.body) as unknown;
   } catch {
-    throw new BancarioError('Respuesta inesperada de SII (no es JSON) al consultar el informe bancario.');
+    throw new BancarioError(
+      'Respuesta inesperada de SII (no es JSON) al consultar el informe bancario.',
+    );
   }
   const parsed = EnvelopeSchema.safeParse(raw);
   if (!parsed.success) {

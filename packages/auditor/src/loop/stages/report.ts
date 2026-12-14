@@ -82,7 +82,9 @@ export async function reportStage(ctx: LoopContext): Promise<StageResult> {
   // (2026-08-10) still reported it "unmeasured", and a real regression would have read the same.
   const todayEval = await ctx.evalResults.get(baselineRunId(current.runId));
   const priorEval =
-    priorManifest === undefined ? null : await ctx.evalResults.get(baselineRunId(priorManifest.runId));
+    priorManifest === undefined
+      ? null
+      : await ctx.evalResults.get(baselineRunId(priorManifest.runId));
 
   const metrics: MetricDelta[] = TARGET_METRICS.map((metric) => {
     const today = todayEval === null ? null : metricValue(todayEval, metric);

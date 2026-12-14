@@ -105,7 +105,9 @@ describe('F22 declaraciones facade (fake session, synthetic envelopes, no SII)',
 
   it('a server-side block (RateLimitError) propagates verbatim — NOT rewrapped as "no es JSON"', async () => {
     const blocked = session(() => {
-      throw new RateLimitError('SII bloqueó temporalmente las consultas (HTTP 429). NO reintentes.');
+      throw new RateLimitError(
+        'SII bloqueó temporalmente las consultas (HTTP 429). NO reintentes.',
+      );
     });
     await expect(fetchF22Declaraciones(blocked, { rut: RUT, anio: ANIO })).rejects.toBeInstanceOf(
       RateLimitError,

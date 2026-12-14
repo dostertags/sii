@@ -166,23 +166,23 @@ export function buildServer(runtime: Runtime, options: ServerOptions = {}): McpS
   // gate cannot secure an LLM-callable state change, so the tool is ABSENT unless the
   // operator opted in. Humans switch accounts with the CLI (`sii auth logout`).
   if (allowWrites) {
-  server.registerTool(
-    'auth_logout',
-    {
-      title: 'Cerrar sesión',
-      description:
-        'Cierra la sesión: intenta cerrarla en el servidor (mejor esfuerzo) y borra las cookies locales. ' +
-        'No recibe argumentos. Para cambiar de cuenta: auth_logout y luego auth_login.',
-      // Touches SII: the best-effort server-side close is a real portal call (like auth_login).
-      annotations: { readOnlyHint: false, openWorldHint: true },
-    },
-    () =>
-      toolText(async () => {
-        const r = await logout(runtime);
-        if (!r.loggedOut) return 'No había sesión activa.';
-        return r.serverClosed ? 'Sesión cerrada (servidor y local).' : 'Sesión cerrada (local).';
-      }),
-  );
+    server.registerTool(
+      'auth_logout',
+      {
+        title: 'Cerrar sesión',
+        description:
+          'Cierra la sesión: intenta cerrarla en el servidor (mejor esfuerzo) y borra las cookies locales. ' +
+          'No recibe argumentos. Para cambiar de cuenta: auth_logout y luego auth_login.',
+        // Touches SII: the best-effort server-side close is a real portal call (like auth_login).
+        annotations: { readOnlyHint: false, openWorldHint: true },
+      },
+      () =>
+        toolText(async () => {
+          const r = await logout(runtime);
+          if (!r.loggedOut) return 'No había sesión activa.';
+          return r.serverClosed ? 'Sesión cerrada (servidor y local).' : 'Sesión cerrada (local).';
+        }),
+    );
   }
 
   server.registerTool(

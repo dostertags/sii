@@ -49,8 +49,8 @@ describe('sii carta pdf command (fake runtime, no SII)', () => {
   });
 
   it('carta pdf requires a session (NotAuthenticated)', async () => {
-    await expect(run(makeRuntime(), 'carta', 'pdf', '000483', '--out', outPath)).rejects.toBeInstanceOf(
-      NotAuthenticatedError,
-    );
+    await expect(
+      run(makeRuntime(), 'carta', 'pdf', '000483', '--out', outPath),
+    ).rejects.toBeInstanceOf(NotAuthenticatedError);
   });
 });

@@ -10,7 +10,11 @@ import { Anio } from '../periodo/index.js';
 import { Rut } from '../rut/index.js';
 import { DEFAULT_SETTINGS } from '../config/index.js';
 import { fetchDjDetalle, fetchDjEstadoAnual, fetchDjHistorialAnual } from '../portal/dj.js';
-import type { DjDetalle as PortalDjDetalle, DjEstadoRow, DjHistorialAnual as PortalDjHistorialAnual } from '../portal/dj.js';
+import type {
+  DjDetalle as PortalDjDetalle,
+  DjEstadoRow,
+  DjHistorialAnual as PortalDjHistorialAnual,
+} from '../portal/dj.js';
 import type { AuditEntry, Runtime } from '../seams/index.js';
 
 export type { DjEstadoAnual, DjEstadoRow } from '../portal/dj.js';
@@ -83,7 +87,9 @@ export async function djStatus(
   const start = runtime.clock.now().getTime();
   const currentYear = runtime.clock.now().getFullYear();
   const numWindows = Math.ceil(years / WINDOW_SIZE);
-  const periodos = Array.from({ length: numWindows }, (_, i) => Anio.of(currentYear - i * WINDOW_SIZE));
+  const periodos = Array.from({ length: numWindows }, (_, i) =>
+    Anio.of(currentYear - i * WINDOW_SIZE),
+  );
 
   try {
     const result = await withSession(runtime, async (session, ctx) => {

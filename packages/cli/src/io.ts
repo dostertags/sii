@@ -1,11 +1,7 @@
 // Output + error→exit-code mapping for the CLI. SII's Spanish messages are passed
 // through unchanged (CONVENTIONS: opaque translations waste the user's time).
 import type { Command } from 'commander';
-import {
-  LoginFailedError,
-  NotAuthenticatedError,
-  RateLimitError,
-} from '@dostertags/sii-core';
+import { LoginFailedError, NotAuthenticatedError, RateLimitError } from '@dostertags/sii-core';
 
 // JSON is the DEFAULT output: the CLI is a faithful façade over the @dostertags/sii-core library
 // contract (the tasks return plain, JSON-serializable objects), so driving it via Bash yields

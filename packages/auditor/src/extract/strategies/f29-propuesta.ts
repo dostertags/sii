@@ -23,7 +23,11 @@ import { contentHash, instant } from '../../provenance.js';
 import { scoreConfidence } from '../confidence.js';
 import { entityId } from '../../store/normalized.js';
 import type { ConfidenceSignal } from '../record.js';
-import type { EntityProjectionContext, ExtractionContext, ExtractionStrategy } from '../strategy.js';
+import type {
+  EntityProjectionContext,
+  ExtractionContext,
+  ExtractionStrategy,
+} from '../strategy.js';
 import type { ExtractionOutcome, ExtractionRecord } from '../record.js';
 import type { AnyEntity, FormLine, TaxReturnForm } from '../../store/entities.js';
 
@@ -178,8 +182,7 @@ export const f29PropuestaStrategy: ExtractionStrategy<F29PropuestaExtract> = {
       codigos,
       tasas,
       // Mirrors the facade, which does not split rates out — a non-zero rate counts.
-      tienePropuesta:
-        Object.values(codigos).some(nonZero) || Object.values(tasas).some(nonZero),
+      tienePropuesta: Object.values(codigos).some(nonZero) || Object.values(tasas).some(nonZero),
       tipoPropuesta: toInteger(data['tipopropuesta']),
       estado: toInteger(data['estado']),
       totalCodigos: Object.keys(codigos).length + Object.keys(tasas).length,

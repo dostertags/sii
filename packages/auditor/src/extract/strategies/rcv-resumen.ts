@@ -108,7 +108,9 @@ export const rcvResumenStrategy: ExtractionStrategy<RcvResumenExtract> = {
       const cod = respEstado['codRespuesta'];
       if (cod !== null && cod !== undefined && !RESP_OK.has(cod)) {
         const msge = respEstado['msgeRespuesta'];
-        return fail(`respEstado ${String(cod)}: ${typeof msge === 'string' ? msge : '(sin mensaje)'}`);
+        return fail(
+          `respEstado ${String(cod)}: ${typeof msge === 'string' ? msge : '(sin mensaje)'}`,
+        );
       }
     }
 
