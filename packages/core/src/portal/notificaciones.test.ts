@@ -74,7 +74,12 @@ describe('notificaciones facade (fake session, synthetic JSON, no SII)', () => {
   });
 
   it('estado=1403 "No existen registros" is a legitimate empty result, not an error', async () => {
-    const body = JSON.stringify({ estado: 1403, glosa: 'No existen registros', data: [], metaData: null });
+    const body = JSON.stringify({
+      estado: 1403,
+      glosa: 'No existen registros',
+      data: [],
+      metaData: null,
+    });
     const session = new FakePortalSession({ requestForm: () => body });
 
     const res = await fetchComunicacionesList(session, { rut: RUT, categoria: 'FORMAL' });
@@ -98,22 +103,27 @@ describe('notificaciones facade (fake session, synthetic JSON, no SII)', () => {
   });
 
   it('an unrecognized estado raises NotificacionesError with the verbatim glosa', async () => {
-    const body = JSON.stringify({ estado: 500, glosa: 'Error interno inesperado', data: null, metaData: null });
+    const body = JSON.stringify({
+      estado: 500,
+      glosa: 'Error interno inesperado',
+      data: null,
+      metaData: null,
+    });
     const session = new FakePortalSession({ requestForm: () => body });
 
-    await expect(fetchComunicacionesList(session, { rut: RUT, categoria: 'FORMAL' })).rejects.toThrow(
-      NotificacionesError,
-    );
-    await expect(fetchComunicacionesList(session, { rut: RUT, categoria: 'FORMAL' })).rejects.toThrow(
-      /Error interno inesperado/,
-    );
+    await expect(
+      fetchComunicacionesList(session, { rut: RUT, categoria: 'FORMAL' }),
+    ).rejects.toThrow(NotificacionesError);
+    await expect(
+      fetchComunicacionesList(session, { rut: RUT, categoria: 'FORMAL' }),
+    ).rejects.toThrow(/Error interno inesperado/);
   });
 
   it('a non-JSON response (login wall style) raises NotificacionesError, not a crash', async () => {
     const session = new FakePortalSession({ requestForm: () => '<html>not json</html>' });
-    await expect(fetchComunicacionesList(session, { rut: RUT, categoria: 'FORMAL' })).rejects.toBeInstanceOf(
-      NotificacionesError,
-    );
+    await expect(
+      fetchComunicacionesList(session, { rut: RUT, categoria: 'FORMAL' }),
+    ).rejects.toBeInstanceOf(NotificacionesError);
   });
 
   it('fetches CORRESPONDENCIA detail (opc=42), curates body/asunto/from/to, drops attachment payloads', async () => {
@@ -163,14 +173,24 @@ describe('notificaciones facade (fake session, synthetic JSON, no SII)', () => {
     const body = JSON.stringify({
       estado: 0,
       glosa: 'OK',
-      data: { from: null, to: 'contacto@empresa.cl', asunto: 'Citación', adjunto: [], body: '<p>cita</p>' },
+      data: {
+        from: null,
+        to: 'contacto@empresa.cl',
+        asunto: 'Citación',
+        adjunto: [],
+        body: '<p>cita</p>',
+      },
       metaData: { page: null },
     });
     const session = new FakePortalSession({ requestForm: () => body });
 
     await fetchComunicacionDetalle(session, { rut: RUT, categoria: 'FORMAL', id: 1, tipo: '9' });
 
-    expect(session.lastFormRequest?.options?.form).toMatchObject({ opc: '43', MODE: '9', repoId: '1' });
+    expect(session.lastFormRequest?.options?.form).toMatchObject({
+      opc: '43',
+      MODE: '9',
+      repoId: '1',
+    });
   });
 
   it('a top-level certificado sets tieneCertificado true and is never surfaced', async () => {

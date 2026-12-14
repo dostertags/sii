@@ -26,13 +26,20 @@ export function registerNotificaciones(program: Command, runtime: Runtime): void
       const categoria = opts.correspondencia ? 'correspondencia' : 'formal';
       const res = await notificacionesList(runtime, { categoria });
       emit(res, () => {
-        out(`${res.categoria === 'FORMAL' ? 'Notificaciones formales' : 'Correspondencia'} — ${fmtRut(res.rut)}`);
+        out(
+          `${res.categoria === 'FORMAL' ? 'Notificaciones formales' : 'Correspondencia'} — ${fmtRut(res.rut)}`,
+        );
         if (res.items.length === 0) {
           out('Sin registros.');
         }
         for (const item of res.items) {
-          const fecha = item.fechaEpochMs !== null ? new Date(item.fechaEpochMs).toISOString().slice(0, 10) : '—';
-          out(`  id=${item.id ?? '—'}  ${fecha}  [${item.tipo ?? '?'}] ${item.tipoNotificacion ?? ''}  ${item.descripcion ?? ''}`);
+          const fecha =
+            item.fechaEpochMs !== null
+              ? new Date(item.fechaEpochMs).toISOString().slice(0, 10)
+              : '—';
+          out(
+            `  id=${item.id ?? '—'}  ${fecha}  [${item.tipo ?? '?'}] ${item.tipoNotificacion ?? ''}  ${item.descripcion ?? ''}`,
+          );
         }
         if (res.masPaginas) {
           out('(Hay más páginas de resultados que este comando aún no recorre.)');
@@ -42,7 +49,9 @@ export function registerNotificaciones(program: Command, runtime: Runtime): void
 
   notif
     .command('detalle')
-    .description('Contenido de una Notificación/Correspondencia — asunto, remitente/destinatario, cuerpo.')
+    .description(
+      'Contenido de una Notificación/Correspondencia — asunto, remitente/destinatario, cuerpo.',
+    )
     .argument('<id>', 'Id del ítem (de `notificaciones list`).', (v: string) => Number(v))
     .argument('<tipo>', 'Código "tipo" del ítem (de `notificaciones list`).')
     .option('--correspondencia', 'El id pertenece a Correspondencia, no a Notificaciones formales.')

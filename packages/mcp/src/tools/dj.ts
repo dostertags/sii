@@ -36,7 +36,8 @@ export function registerDjTools(server: McpServer, runtime: Runtime): void {
       inputSchema: { anio: z.union([z.string(), z.number()]) },
       annotations: { readOnlyHint: true },
     },
-    ({ anio }) => toolText(async () => JSON.stringify(await djHistorial(runtime, { anio }), null, 2)),
+    ({ anio }) =>
+      toolText(async () => JSON.stringify(await djHistorial(runtime, { anio }), null, 2)),
   );
 
   server.registerTool(

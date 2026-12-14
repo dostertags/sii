@@ -258,9 +258,9 @@ describe('período (código 15 de listCodBase)', () => {
     );
     const record = out.records[0];
     expect(record?.value.periodo).toBeNull();
-    expect(record?.signals.some((s) => s.code === 'structural_drift' && s.field === 'periodo')).toBe(
-      true,
-    );
+    expect(
+      record?.signals.some((s) => s.code === 'structural_drift' && s.field === 'periodo'),
+    ).toBe(true);
     expect(record?.confidence).toBeLessThan(REVIEW_THRESHOLD);
   });
 

@@ -7,7 +7,10 @@ import { CarpetaTributariaError } from '../errors/index.js';
 import { readOperateState } from '../identity/index.js';
 import { DEFAULT_SETTINGS } from '../config/index.js';
 import { Rut } from '../rut/index.js';
-import { fetchCarpetaTributariaHistorial, type CarpetaTributariaHistorial } from '../portal/carpeta.js';
+import {
+  fetchCarpetaTributariaHistorial,
+  type CarpetaTributariaHistorial,
+} from '../portal/carpeta.js';
 import type { AuditEntry, Runtime } from '../seams/index.js';
 
 export type {
@@ -52,7 +55,11 @@ export async function carpetaTributariaHistorial(
     const result = await withSession(runtime, async (session, ctx) => {
       const rut = Rut.parse(ctx.sessionRut); // session-keyed: always the principal
       const pace = (): Promise<void> => runtime.clock.sleep(pacingMs());
-      return fetchCarpetaTributariaHistorial(session, { rut, ...(args.anio ? { anio: args.anio } : {}) }, pace);
+      return fetchCarpetaTributariaHistorial(
+        session,
+        { rut, ...(args.anio ? { anio: args.anio } : {}) },
+        pace,
+      );
     });
     // Receipt: rut, anio filter, count. NEVER a claveCarpeta/receptor value (ADR-006).
     audit(runtime, 'carpeta_tributaria_historial', 'ok', {

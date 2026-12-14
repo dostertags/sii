@@ -23,7 +23,8 @@ function makeRuntime(byPeriodo: Record<string, unknown | null>): Runtime {
     const periodo = body?.periodo ?? '';
     const fixture = byPeriodo[periodo];
     if (fixture === undefined) throw new Error(`unexpected periodo requested: ${periodo}`);
-    if (fixture === null) return { data: null, errorMsg: 'Se ha generado un error en getDjIntegralAnual' };
+    if (fixture === null)
+      return { data: null, errorMsg: 'Se ha generado un error en getDjIntegralAnual' };
     return fixture;
   };
   return {
@@ -50,11 +51,25 @@ const entries = (rt: Runtime) => (rt.audit as RecordingAuditSink).entries;
 const driverOf = (rt: Runtime) => rt.portal as FakePortalDriver;
 
 const ROW_2026 = {
-  data: [{ id: 1, titulo: 'Sobre Bienes Raíces Arrendados', dj: 1835, estados: { '2025': 'Observada', '2026': 'Aceptada' } }],
+  data: [
+    {
+      id: 1,
+      titulo: 'Sobre Bienes Raíces Arrendados',
+      dj: 1835,
+      estados: { '2025': 'Observada', '2026': 'Aceptada' },
+    },
+  ],
   errorMsg: null,
 };
 const ROW_2023 = {
-  data: [{ id: 1, titulo: 'Sobre Bienes Raíces Arrendados', dj: 1835, estados: { '2021': 'Aceptada', '2022': 'Aceptada', '2023': 'Aceptada' } }],
+  data: [
+    {
+      id: 1,
+      titulo: 'Sobre Bienes Raíces Arrendados',
+      dj: 1835,
+      estados: { '2021': 'Aceptada', '2022': 'Aceptada', '2023': 'Aceptada' },
+    },
+  ],
   errorMsg: null,
 };
 
@@ -68,7 +83,12 @@ describe('djStatus (fakes, no SII)', () => {
     expect(res.rut).toBe(SELF);
     expect(res.aniosConsultados).toEqual(['2025', '2026']);
     expect(res.rows).toEqual([
-      { id: 1, dj: 1835, titulo: 'Sobre Bienes Raíces Arrendados', estados: { '2025': 'Observada', '2026': 'Aceptada' } },
+      {
+        id: 1,
+        dj: 1835,
+        titulo: 'Sobre Bienes Raíces Arrendados',
+        estados: { '2025': 'Observada', '2026': 'Aceptada' },
+      },
     ]);
     expect(res.historiaAgotada).toBe(false);
   });
@@ -90,7 +110,7 @@ describe('djStatus (fakes, no SII)', () => {
     expect(res.aniosConsultados).toEqual(['2021', '2022', '2023', '2025', '2026']);
   });
 
-  it('stops sweeping (soft stop) when an OLDER periodo runs off the front of SII\'s history — not a hard failure', async () => {
+  it("stops sweeping (soft stop) when an OLDER periodo runs off the front of SII's history — not a hard failure", async () => {
     const rt = makeRuntime({ '2026': ROW_2026, '2023': null }); // 2023 = out-of-range shape
     await seed(rt);
 
@@ -153,7 +173,18 @@ describe('djHistorial (fakes, no SII)', () => {
         titulo: 'Sobre Base imponible de primera categoría y datos contables balance',
         dj: 1926,
         result: [
-          { key: 1001, codEstado: 2, estado: 'Aceptada', fecha: '2025-05-07T20:37:16', mes: null, mesNombre: null, folio: 599782, medioPresentacion: 'Formulario Electrónico', tipoDeclaracion: 'Rectificatoria', casos: 0 },
+          {
+            key: 1001,
+            codEstado: 2,
+            estado: 'Aceptada',
+            fecha: '2025-05-07T20:37:16',
+            mes: null,
+            mesNombre: null,
+            folio: 599782,
+            medioPresentacion: 'Formulario Electrónico',
+            tipoDeclaracion: 'Rectificatoria',
+            casos: 0,
+          },
         ],
       },
     ],
@@ -203,7 +234,18 @@ describe('djDetalle (fakes, no SII)', () => {
         'Seccion B': {
           detalle2: {
             tabla: {
-              '02': { tipoCelda: 'dato', fila: { '04': { value: '12.345.678', colspan: 1, rowspan: 1, style: 'fw-valorCampo', contactoRut: false } } },
+              '02': {
+                tipoCelda: 'dato',
+                fila: {
+                  '04': {
+                    value: '12.345.678',
+                    colspan: 1,
+                    rowspan: 1,
+                    style: 'fw-valorCampo',
+                    contactoRut: false,
+                  },
+                },
+              },
             },
           },
         },
@@ -215,7 +257,8 @@ describe('djDetalle (fakes, no SII)', () => {
   function makeDetalleRuntime(): Runtime {
     const requestJson = (_url: string, options?: JsonRequest): unknown => {
       const body = options?.body as { periodo?: string; dj?: number; key?: number } | undefined;
-      if (body?.periodo === '202500' && body.dj === 1926 && body.key === 122399351) return DETALLE_BODY;
+      if (body?.periodo === '202500' && body.dj === 1926 && body.key === 122399351)
+        return DETALLE_BODY;
       throw new Error(`unexpected body: ${JSON.stringify(body)}`);
     };
     return {
@@ -232,7 +275,9 @@ describe('djDetalle (fakes, no SII)', () => {
 
     const res = await djDetalle(rt, { anio: '2025', dj: 1926, key: 122399351 });
 
-    expect(res.secciones[0]?.tablas[0]?.filas['02']?.celdas['04']).toMatchObject({ value: '12.345.678' });
+    expect(res.secciones[0]?.tablas[0]?.filas['02']?.celdas['04']).toMatchObject({
+      value: '12.345.678',
+    });
     const a = entries(rt).at(-1)!;
     expect(a).toMatchObject({ action: 'dj_detalle', result: 'ok', rut: SELF });
     expect(JSON.stringify(a)).not.toContain('12.345.678');
@@ -243,7 +288,9 @@ describe('djDetalle (fakes, no SII)', () => {
     await seed(rt);
     await setOperatingRut(rt.store, EMPRESA);
 
-    await expect(djDetalle(rt, { anio: '2025', dj: 1926, key: 122399351 })).rejects.toThrow(/session-keyed/i);
+    await expect(djDetalle(rt, { anio: '2025', dj: 1926, key: 122399351 })).rejects.toThrow(
+      /session-keyed/i,
+    );
     expect(driverOf(rt).restoreCalls).toBe(0);
   });
 });

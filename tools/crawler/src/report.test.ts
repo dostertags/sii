@@ -28,7 +28,12 @@ const RESULT: CrawlResult = {
     },
   ],
   omitidos: [
-    { href: 'https://www2.sii.cl/pagogiro-ui/', texto: 'Pagar', razon: 'denylist', denylistNombre: 'Pagar giros' },
+    {
+      href: 'https://www2.sii.cl/pagogiro-ui/',
+      texto: 'Pagar',
+      razon: 'denylist',
+      denylistNombre: 'Pagar giros',
+    },
     { href: 'javascript:hacer()', texto: 'Click', razon: 'javascript-href' },
   ],
   errores: [{ url: 'https://www4.sii.cl/roto', mensaje: 'timeout' }],

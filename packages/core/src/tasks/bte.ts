@@ -129,10 +129,7 @@ const MAX_LINEAS = 4;
  *  from the already-validated input so both paths hash identical, normalised values, PLUS the
  *  emisor so a nonce minted as one account cannot be redeemed while logged in as another.
  *  `mostrarDetalle` is excluded on purpose: it changes presentation, not what is owed. */
-const confirmablePayload = (
-  input: BteEmisionInput,
-  emisor: string,
-): EmitConfirmablePayload => ({
+const confirmablePayload = (input: BteEmisionInput, emisor: string): EmitConfirmablePayload => ({
   emisor,
   receptor: input.receptor.canonical,
   lineas: input.lineas,

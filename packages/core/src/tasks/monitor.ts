@@ -157,7 +157,9 @@ const eventoFingerprint = (e: {
 /** Parses SII's `fechaInicioActividades` (`"YYYY-MM-DD HH:MM:SS.s"`, ADR-035) into the two
  *  anchors `estadoFindings` needs. Returns `null` on anything that doesn't match this exact
  *  observed shape — never guesses at an unobserved format (ADR-004). */
-function parseInicioActividades(v: string | null): { anioComercial: number; periodo: string } | null {
+function parseInicioActividades(
+  v: string | null,
+): { anioComercial: number; periodo: string } | null {
   if (v === null) return null;
   const m = /^(\d{4})-(\d{2})-\d{2}/.exec(v);
   if (!m) return null;
@@ -331,7 +333,8 @@ async function sweep(
     fechaInicioActividades = perfil.fechaInicioActividades;
   } catch (e) {
     if (e instanceof NotAuthenticatedError || e instanceof RateLimitError) throw e;
-    if (e instanceof SiiError) errores.push({ ambito: 'Perfil contribuyente', mensaje: messageOf(e) });
+    if (e instanceof SiiError)
+      errores.push({ ambito: 'Perfil contribuyente', mensaje: messageOf(e) });
     else throw e;
   }
 
@@ -441,7 +444,8 @@ function estadoFindings(
     .filter(([, tiene]) => tiene)
     .map(([periodo]) => periodo);
   // 'YYYY-MM' sorts lexicographically = chronologically.
-  const primerPeriodoConF29Heuristico = periodosConF29.length > 0 ? periodosConF29.sort()[0]! : null;
+  const primerPeriodoConF29Heuristico =
+    periodosConF29.length > 0 ? periodosConF29.sort()[0]! : null;
 
   // P2 (ADR-035 §Consequences): `fechaInicioActividades` ES el anclaje real — anterior a la
   // heurística de "primer año/mes con declaración detectado", que solo aproximaba el inicio real
@@ -709,7 +713,8 @@ export async function monitorSweep(
       // lo que realmente se marcó (ADR-024).
       djObservadas: result.cambios.filter((c) => c.tipo === 'dj_observada').length,
       girosConSaldo: result.cambios.filter((c) => c.tipo === 'giro_con_saldo').length,
-      notificacionesVigentes: result.cambios.filter((c) => c.tipo === 'notificacion_vigente').length,
+      notificacionesVigentes: result.cambios.filter((c) => c.tipo === 'notificacion_vigente')
+        .length,
       cotIncumplidos: result.cambios.filter((c) => c.tipo === 'cot_incumplimiento').length,
     };
 

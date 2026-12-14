@@ -418,7 +418,10 @@ describe('monitorSweep — P1: plazo del mes anterior', () => {
       // fechaInicioActividades lejana: ancla real (P2), evita que el mes ACTUAL (default "filed")
       // contamine la heurística de anclaje como "primer período con declaración".
       perfil: {
-        contribuyente: { autorizadoDeclararDia20: 'S', fechaInicioActividades: '2000-01-01 00:00:00.0' },
+        contribuyente: {
+          autorizadoDeclararDia20: 'S',
+          fechaInicioActividades: '2000-01-01 00:00:00.0',
+        },
       },
     });
     await seed(rt, '2026-08-25T12:00:00Z');
@@ -436,7 +439,10 @@ describe('monitorSweep — P1: plazo del mes anterior', () => {
       now: new Date('2026-08-15T12:00:00Z'), // pasó el 12, antes del 20
       f29: { '202607': false },
       perfil: {
-        contribuyente: { autorizadoDeclararDia20: 'N', fechaInicioActividades: '2000-01-01 00:00:00.0' },
+        contribuyente: {
+          autorizadoDeclararDia20: 'N',
+          fechaInicioActividades: '2000-01-01 00:00:00.0',
+        },
       },
     });
     await seed(rt, '2026-08-15T12:00:00Z');
@@ -603,7 +609,8 @@ function makeRuntimeF(s: ScriptF = {}): Runtime {
   const requestForm = (_url: string, options?: { form?: Record<string, string> }): string => {
     const opc = options?.form?.['opc'] ?? '';
     if (opc === '41') return JSON.stringify(s.notif ?? NOTIF_VACIO);
-    if (opc === '118') return typeof s.cot === 'string' ? s.cot : JSON.stringify(s.cot ?? COT_CUMPLE);
+    if (opc === '118')
+      return typeof s.cot === 'string' ? s.cot : JSON.stringify(s.cot ?? COT_CUMPLE);
     if (opc === '112') return JSON.stringify(s.perfil ?? PERFIL_OK);
     throw new Error(`unexpected opc: ${opc}`);
   };
@@ -784,7 +791,9 @@ describe('monitorSweep — señales del spike F (ADR-037)', () => {
   it('un bloqueo del SII (RateLimitError) a mitad de barrido aborta — nunca sigue disparando señales', async () => {
     const rt = makeRuntimeF({
       dj: () => {
-        throw new RateLimitError('SII bloqueó temporalmente las consultas (HTTP 429). NO reintentes.');
+        throw new RateLimitError(
+          'SII bloqueó temporalmente las consultas (HTTP 429). NO reintentes.',
+        );
       },
     });
     await seedF(rt);

@@ -63,9 +63,27 @@ async function seed(rt: Runtime): Promise<void> {
 describe('dteAcuse (fakes, no SII)', () => {
   it('agrupa por estado de acuse con conteo y monto, ordenado por frecuencia', async () => {
     const rt = makeRuntime([
-      fila({ folio: 1, recep: '2026-06-01 10:00:00', evento: 'A', leyenda: 'No reclamado en plazo', total: 1000 }),
-      fila({ folio: 2, recep: '2026-06-02 10:00:00', evento: 'A', leyenda: 'No reclamado en plazo', total: 500 }),
-      fila({ folio: 3, recep: '2026-06-03 10:00:00', evento: 'C', leyenda: 'Recibo otorgado por el receptor', total: 300 }),
+      fila({
+        folio: 1,
+        recep: '2026-06-01 10:00:00',
+        evento: 'A',
+        leyenda: 'No reclamado en plazo',
+        total: 1000,
+      }),
+      fila({
+        folio: 2,
+        recep: '2026-06-02 10:00:00',
+        evento: 'A',
+        leyenda: 'No reclamado en plazo',
+        total: 500,
+      }),
+      fila({
+        folio: 3,
+        recep: '2026-06-03 10:00:00',
+        evento: 'C',
+        leyenda: 'Recibo otorgado por el receptor',
+        total: 300,
+      }),
     ]);
     await seed(rt);
 
@@ -97,7 +115,13 @@ describe('dteAcuse (fakes, no SII)', () => {
   it('aísla los documentos SIN evento informado — la lista accionable', async () => {
     const rt = makeRuntime([
       fila({ folio: 1, recep: '2026-06-18 10:00:00', evento: null, leyenda: null, total: 700 }),
-      fila({ folio: 2, recep: '2026-06-01 10:00:00', evento: 'A', leyenda: 'No reclamado en plazo', total: 100 }),
+      fila({
+        folio: 2,
+        recep: '2026-06-01 10:00:00',
+        evento: 'A',
+        leyenda: 'No reclamado en plazo',
+        total: 100,
+      }),
     ]);
     await seed(rt);
 
@@ -130,7 +154,9 @@ describe('dteAcuse (fakes, no SII)', () => {
   });
 
   it('`diasDesdeRecepcion` es null cuando SII no entregó fecha interpretable', async () => {
-    const rt = makeRuntime([fila({ folio: 1, recep: null, evento: null, leyenda: null, total: 1 })]);
+    const rt = makeRuntime([
+      fila({ folio: 1, recep: null, evento: null, leyenda: null, total: 1 }),
+    ]);
     await seed(rt);
 
     const res = await dteAcuse(rt, { periodo: '2026-06' });

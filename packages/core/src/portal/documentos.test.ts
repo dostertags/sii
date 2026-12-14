@@ -43,7 +43,9 @@ describe('documentos facade — fetchCartaPdf (fake session, no SII)', () => {
       }),
     });
 
-    await expect(fetchCartaPdf(session, { codCarta: '000483' })).rejects.toBeInstanceOf(DocumentoError);
+    await expect(fetchCartaPdf(session, { codCarta: '000483' })).rejects.toBeInstanceOf(
+      DocumentoError,
+    );
   });
 
   it('a non-200 status raises DocumentoError', async () => {
@@ -51,7 +53,9 @@ describe('documentos facade — fetchCartaPdf (fake session, no SII)', () => {
       requestBinary: () => ({ status: 404, body: Buffer.alloc(0), contentType: null }),
     });
 
-    await expect(fetchCartaPdf(session, { codCarta: '999999' })).rejects.toBeInstanceOf(DocumentoError);
+    await expect(fetchCartaPdf(session, { codCarta: '999999' })).rejects.toBeInstanceOf(
+      DocumentoError,
+    );
   });
 
   it('a dead session (bounced to the login host) raises SessionExpiredError', async () => {
@@ -63,6 +67,8 @@ describe('documentos facade — fetchCartaPdf (fake session, no SII)', () => {
       },
     });
 
-    await expect(fetchCartaPdf(session, { codCarta: '000483' })).rejects.toBeInstanceOf(SessionExpiredError);
+    await expect(fetchCartaPdf(session, { codCarta: '000483' })).rejects.toBeInstanceOf(
+      SessionExpiredError,
+    );
   });
 });

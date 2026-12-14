@@ -138,9 +138,7 @@ function parseJsonBody(body: string, action: string): unknown {
   try {
     return JSON.parse(body) as unknown;
   } catch {
-    throw new NotificacionesError(
-      `Respuesta inesperada de SII (no es JSON) al ${action}.`,
-    );
+    throw new NotificacionesError(`Respuesta inesperada de SII (no es JSON) al ${action}.`);
   }
 }
 
@@ -166,7 +164,9 @@ export async function fetchComunicacionesList(
   const raw = parseJsonBody(res.body, 'consultar notificaciones');
   const parsed = ListEnvelope.safeParse(raw);
   if (!parsed.success) {
-    throw new NotificacionesError('Respuesta inesperada de SII (formato no reconocido) al consultar notificaciones.');
+    throw new NotificacionesError(
+      'Respuesta inesperada de SII (formato no reconocido) al consultar notificaciones.',
+    );
   }
   checkEstado(parsed.data.estado, parsed.data.glosa);
   const items = (parsed.data.data ?? []).map(projectItem);
@@ -224,7 +224,9 @@ export async function fetchComunicacionDetalle(
   }
   checkEstado(parsed.data.estado, parsed.data.glosa);
   const data = parsed.data.data;
-  const adjuntos: NotificacionAdjunto[] = (data?.adjunto ?? []).map((a) => ({ nombre: asStr(a.name) }));
+  const adjuntos: NotificacionAdjunto[] = (data?.adjunto ?? []).map((a) => ({
+    nombre: asStr(a.name),
+  }));
   return {
     rut: rut.canonical,
     categoria,

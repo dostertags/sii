@@ -25,7 +25,10 @@ const HEADERS = [
 ];
 
 /** Scripted `evaluate` — the facade issues two distinct expressions (drive, then read). */
-function session(read: unknown, opts: { landingUrl?: string; drive?: string } = {}): FakePortalSession {
+function session(
+  read: unknown,
+  opts: { landingUrl?: string; drive?: string } = {},
+): FakePortalSession {
   return new FakePortalSession({
     ...(opts.landingUrl ? { landingUrl: opts.landingUrl } : {}),
     evaluate: (expr: string) => {
@@ -44,7 +47,20 @@ describe('giros facade (fake session, synthetic DOM payload, no SII)', () => {
       rows: [
         ['Consulta Giros'],
         HEADERS,
-        ['Abril 2026', '9121778576', '21', '29', '25/06/2026', '20/05/2026', 'Vigente', 'CLP', '$0', 'Eventos GiroEventos Pago', '', ''],
+        [
+          'Abril 2026',
+          '9121778576',
+          '21',
+          '29',
+          '25/06/2026',
+          '20/05/2026',
+          'Vigente',
+          'CLP',
+          '$0',
+          'Eventos GiroEventos Pago',
+          '',
+          '',
+        ],
       ],
     });
 
@@ -77,7 +93,20 @@ describe('giros facade (fake session, synthetic DOM payload, no SII)', () => {
       rows: [
         ['Consulta Giros'],
         HEADERS,
-        ['Marzo 2025', '1', '21', '29', '01/04/2025', '20/04/2025', 'Vigente', 'CLP', '$1.234.567', '', '', ''],
+        [
+          'Marzo 2025',
+          '1',
+          '21',
+          '29',
+          '01/04/2025',
+          '20/04/2025',
+          'Vigente',
+          'CLP',
+          '$1.234.567',
+          '',
+          '',
+          '',
+        ],
       ],
     });
 
@@ -95,7 +124,21 @@ describe('giros facade (fake session, synthetic DOM payload, no SII)', () => {
       rows: [
         ['Consulta Giros'],
         withExtra,
-        ['Abril 2026', 'XX', '9121778576', '21', '29', '25/06/2026', '20/05/2026', 'Vigente', 'CLP', '$0', '', '', ''],
+        [
+          'Abril 2026',
+          'XX',
+          '9121778576',
+          '21',
+          '29',
+          '25/06/2026',
+          '20/05/2026',
+          'Vigente',
+          'CLP',
+          '$0',
+          '',
+          '',
+          '',
+        ],
       ],
     });
 
@@ -111,8 +154,34 @@ describe('giros facade (fake session, synthetic DOM payload, no SII)', () => {
       rows: [
         ['Consulta Giros'],
         HEADERS,
-        ['Febrero 2021', '7458541866', '21', '29', '22/06/2022', '22/03/2021', 'Vigente', 'CLP', '$0', '', '', ''],
-        ['Agosto 2021', '7757526896', '21', '29', '03/10/2023', '20/09/2021', 'Vigente', 'CLP', '$0', '', '', ''],
+        [
+          'Febrero 2021',
+          '7458541866',
+          '21',
+          '29',
+          '22/06/2022',
+          '22/03/2021',
+          'Vigente',
+          'CLP',
+          '$0',
+          '',
+          '',
+          '',
+        ],
+        [
+          'Agosto 2021',
+          '7757526896',
+          '21',
+          '29',
+          '03/10/2023',
+          '20/09/2021',
+          'Vigente',
+          'CLP',
+          '$0',
+          '',
+          '',
+          '',
+        ],
       ],
     });
 
@@ -136,26 +205,56 @@ describe('giros facade (fake session, synthetic DOM payload, no SII)', () => {
     const s = session({
       tabla: true,
       conteo: '1',
-      rows: [['Consulta Giros'], broken, ['Abril 2026', '1', '21', '29', '25/06/2026', '20/05/2026', 'Vigente', 'CLP', '$0', '', '', '']],
+      rows: [
+        ['Consulta Giros'],
+        broken,
+        [
+          'Abril 2026',
+          '1',
+          '21',
+          '29',
+          '25/06/2026',
+          '20/05/2026',
+          'Vigente',
+          'CLP',
+          '$0',
+          '',
+          '',
+          '',
+        ],
+      ],
     });
 
-    await expect(fetchGirosAnual(s, { rut: RUT, anio: ANIO }, noPace)).rejects.toBeInstanceOf(GirosError);
-    await expect(fetchGirosAnual(s, { rut: RUT, anio: ANIO }, noPace)).rejects.toThrow(/scraper roto/i);
+    await expect(fetchGirosAnual(s, { rut: RUT, anio: ANIO }, noPace)).rejects.toBeInstanceOf(
+      GirosError,
+    );
+    await expect(fetchGirosAnual(s, { rut: RUT, anio: ANIO }, noPace)).rejects.toThrow(
+      /scraper roto/i,
+    );
   });
 
   it('no results table at all is a GirosError', async () => {
     const s = session({ tabla: false, conteo: null, rows: [] });
-    await expect(fetchGirosAnual(s, { rut: RUT, anio: ANIO }, noPace)).rejects.toBeInstanceOf(GirosError);
+    await expect(fetchGirosAnual(s, { rut: RUT, anio: ANIO }, noPace)).rejects.toBeInstanceOf(
+      GirosError,
+    );
   });
 
   it('a dead session (goto lands on the login host) raises SessionExpiredError', async () => {
-    const s = session({ tabla: true, conteo: '0', rows: [] }, { landingUrl: 'https://zeusr.sii.cl/AUT2000/x.html' });
-    await expect(fetchGirosAnual(s, { rut: RUT, anio: ANIO }, noPace)).rejects.toBeInstanceOf(SessionExpiredError);
+    const s = session(
+      { tabla: true, conteo: '0', rows: [] },
+      { landingUrl: 'https://zeusr.sii.cl/AUT2000/x.html' },
+    );
+    await expect(fetchGirosAnual(s, { rut: RUT, anio: ANIO }, noPace)).rejects.toBeInstanceOf(
+      SessionExpiredError,
+    );
   });
 
   it('surfaces a drive-step failure verbatim rather than returning an empty result', async () => {
     const s = session({ tabla: true, conteo: '0', rows: [] }, { drive: 'anio no disponible' });
-    await expect(fetchGirosAnual(s, { rut: RUT, anio: ANIO }, noPace)).rejects.toBeInstanceOf(GirosError);
+    await expect(fetchGirosAnual(s, { rut: RUT, anio: ANIO }, noPace)).rejects.toBeInstanceOf(
+      GirosError,
+    );
   });
 
   it('NEVER clicks anything but Consultar — the drive script must not reference Pagar', async () => {

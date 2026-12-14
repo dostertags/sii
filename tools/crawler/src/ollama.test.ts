@@ -27,7 +27,11 @@ describe('summarizePage — cliente Ollama (ADR-040)', () => {
       expect.objectContaining({ method: 'POST' }),
     );
     const [, init] = (fetchImpl as ReturnType<typeof vi.fn>).mock.calls[0] as [string, RequestInit];
-    const sentBody = JSON.parse(init.body as string) as { model: string; stream: boolean; prompt: string };
+    const sentBody = JSON.parse(init.body as string) as {
+      model: string;
+      stream: boolean;
+      prompt: string;
+    };
     expect(sentBody.model).toBe('llama3.1');
     expect(sentBody.stream).toBe(false);
     expect(sentBody.prompt).toContain(PAGE.url);
@@ -42,11 +46,15 @@ describe('summarizePage — cliente Ollama (ADR-040)', () => {
 
   it('lanza un error accionable si Ollama no responde OK (ej. no está corriendo)', async () => {
     const fetchImpl = fakeFetch({}, 500);
-    await expect(summarizePage(PAGE, DEFAULT_OLLAMA_CONFIG, fetchImpl)).rejects.toThrow(/ollama serve/i);
+    await expect(summarizePage(PAGE, DEFAULT_OLLAMA_CONFIG, fetchImpl)).rejects.toThrow(
+      /ollama serve/i,
+    );
   });
 
   it('lanza si la respuesta no tiene el campo "response" esperado', async () => {
     const fetchImpl = fakeFetch({ algoDistinto: true });
-    await expect(summarizePage(PAGE, DEFAULT_OLLAMA_CONFIG, fetchImpl)).rejects.toThrow(/"response"/);
+    await expect(summarizePage(PAGE, DEFAULT_OLLAMA_CONFIG, fetchImpl)).rejects.toThrow(
+      /"response"/,
+    );
   });
 });

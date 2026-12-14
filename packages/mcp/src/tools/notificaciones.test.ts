@@ -97,7 +97,11 @@ describe('@dostertags/sii-mcp notificaciones tools (in-memory client, fake runti
   it('both tools are read-only', async () => {
     const client = await connect(makeRuntime());
     const { tools } = await client.listTools();
-    expect(tools.find((t) => t.name === 'notificaciones_list')?.annotations?.readOnlyHint).toBe(true);
-    expect(tools.find((t) => t.name === 'notificaciones_detalle')?.annotations?.readOnlyHint).toBe(true);
+    expect(tools.find((t) => t.name === 'notificaciones_list')?.annotations?.readOnlyHint).toBe(
+      true,
+    );
+    expect(tools.find((t) => t.name === 'notificaciones_detalle')?.annotations?.readOnlyHint).toBe(
+      true,
+    );
   });
 });

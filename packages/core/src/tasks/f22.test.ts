@@ -250,7 +250,9 @@ describe('f22 tasks (fakes, no SII)', () => {
               if (body.data.periodo === '2025') {
                 // SII's own backend failing on ONE year — its Java parse error, verbatim.
                 return {
-                  metaData: { errors: [{ id: 1, descripcion: 'For input string: "               "' }] },
+                  metaData: {
+                    errors: [{ id: 1, descripcion: 'For input string: "               "' }],
+                  },
                   data: null,
                 };
               }
@@ -281,7 +283,8 @@ describe('f22 tasks (fakes, no SII)', () => {
           cookies: { TOKEN: 't' },
           requestJson: () => {
             calls += 1;
-            if (calls > 1) throw new SessionExpiredError('La sesión expiró. Ejecuta `sii auth login`.');
+            if (calls > 1)
+              throw new SessionExpiredError('La sesión expiró. Ejecuta `sii auth login`.');
             return BUSCA_ENV;
           },
         },

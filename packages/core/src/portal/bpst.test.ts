@@ -48,7 +48,12 @@ function totalesRow(brutos: string, retenidos: string, pagado: string): string {
 </tr>`;
 }
 
-function page(opts: { summary: string; rows: string; totales: string; next: 'enabled' | 'disabled' | 'absent' }): string {
+function page(opts: {
+  summary: string;
+  rows: string;
+  totales: string;
+  next: 'enabled' | 'disabled' | 'absent';
+}): string {
   const nextBtn =
     opts.next === 'absent'
       ? ''
@@ -69,7 +74,8 @@ ${nextBtn}
 </body></html>`;
 }
 
-const SUMMARY_2 = 'Total Boletas : 2\nBoletas Vigentes : 2\nBoletas Anuladas : 0\nP&aacute;gina 1 de 1';
+const SUMMARY_2 =
+  'Total Boletas : 2\nBoletas Vigentes : 2\nBoletas Anuladas : 0\nP&aacute;gina 1 de 1';
 
 describe('BPST facade (fake session, synthetic HTML, no SII)', () => {
   it('parses curated boletas (estado code + tooltip label), exposes no raw / own identity', async () => {
@@ -102,7 +108,11 @@ describe('BPST facade (fake session, synthetic HTML, no SII)', () => {
     });
     const session = new FakePortalSession({ requestForm: () => body });
 
-    const res = await fetchBpstMensual(session, { rut: RUT, periodo: PERIODO, side: 'EMITIDAS' }, noPace);
+    const res = await fetchBpstMensual(
+      session,
+      { rut: RUT, periodo: PERIODO, side: 'EMITIDAS' },
+      noPace,
+    );
 
     expect(res).toMatchObject({
       rut: '11111111-1',
@@ -143,7 +153,8 @@ describe('BPST facade (fake session, synthetic HTML, no SII)', () => {
 
   it('SUMS per-page (*)Totales across every page — the load-bearing pagination trap', async () => {
     const page1Body = page({
-      summary: 'Total Boletas : 3\nBoletas Vigentes : 3\nBoletas Anuladas : 0\nP&aacute;gina 1 de 2',
+      summary:
+        'Total Boletas : 3\nBoletas Vigentes : 3\nBoletas Anuladas : 0\nP&aacute;gina 1 de 2',
       rows: emitidasRow({
         folio: 1,
         estado: 'VIG',
@@ -180,7 +191,11 @@ describe('BPST facade (fake session, synthetic HTML, no SII)', () => {
       },
     });
 
-    const res = await fetchBpstMensual(session, { rut: RUT, periodo: PERIODO, side: 'EMITIDAS' }, noPace);
+    const res = await fetchBpstMensual(
+      session,
+      { rut: RUT, periodo: PERIODO, side: 'EMITIDAS' },
+      noPace,
+    );
 
     // Exact real-world numbers from the 2023-03 live spike (ADR-029): page totals must be SUMMED,
     // never read from page 1 alone (which would under-count by 692.066, a 44.5% error).
@@ -191,14 +206,19 @@ describe('BPST facade (fake session, synthetic HTML, no SII)', () => {
 
   it('an empty month is a clean 0-boleta result, not an error', async () => {
     const body = page({
-      summary: 'Total Boletas : 0\nBoletas Vigentes : 0\nBoletas Anuladas : 0\nP&aacute;gina 1 de 1',
+      summary:
+        'Total Boletas : 0\nBoletas Vigentes : 0\nBoletas Anuladas : 0\nP&aacute;gina 1 de 1',
       rows: '',
       totales: totalesRow('0', '0', '0'),
       next: 'disabled',
     });
     const session = new FakePortalSession({ requestForm: () => body });
 
-    const res = await fetchBpstMensual(session, { rut: RUT, periodo: PERIODO, side: 'EMITIDAS' }, noPace);
+    const res = await fetchBpstMensual(
+      session,
+      { rut: RUT, periodo: PERIODO, side: 'EMITIDAS' },
+      noPace,
+    );
 
     expect(res.boletas).toEqual([]);
     expect(res.totalBoletas).toBe(0);
@@ -233,14 +253,19 @@ describe('BPST facade (fake session, synthetic HTML, no SII)', () => {
 <td><div align="right"><font class="reporte">102.600\n</font></div></td>
 </tr>`;
     const body = page({
-      summary: 'Total Boletas : 1\nBoletas Vigentes : 1\nBoletas Anuladas : 0\nP&aacute;gina 1 de 1',
+      summary:
+        'Total Boletas : 1\nBoletas Vigentes : 1\nBoletas Anuladas : 0\nP&aacute;gina 1 de 1',
       rows: row,
       totales: totalesRow('120.000', '17.400', '102.600'),
       next: 'disabled',
     });
     const session = new FakePortalSession({ requestForm: () => body });
 
-    const res = await fetchBpstMensual(session, { rut: RUT, periodo: PERIODO, side: 'RECIBIDAS' }, noPace);
+    const res = await fetchBpstMensual(
+      session,
+      { rut: RUT, periodo: PERIODO, side: 'RECIBIDAS' },
+      noPace,
+    );
 
     expect(res.side).toBe('RECIBIDAS');
     expect(session.gotos[0]).toContain('bte_indiv_cons?2');

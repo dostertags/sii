@@ -4,7 +4,14 @@ import { datos, run, runJson } from '../test-helpers.js';
 
 describe('sii dj command (fake runtime, no SII)', () => {
   const ROW_2026 = {
-    data: [{ id: 1, titulo: 'Sobre Bienes Raíces Arrendados', dj: 1835, estados: { '2025': 'Observada', '2026': 'Aceptada' } }],
+    data: [
+      {
+        id: 1,
+        titulo: 'Sobre Bienes Raíces Arrendados',
+        dj: 1835,
+        estados: { '2025': 'Observada', '2026': 'Aceptada' },
+      },
+    ],
     errorMsg: null,
   };
   const requestJson = (_url: string, options?: { body?: unknown }): unknown => {
@@ -43,7 +50,9 @@ describe('sii dj command (fake runtime, no SII)', () => {
   });
 
   it('dj status requires a session (NotAuthenticated → exit 2)', async () => {
-    await expect(run(makeDjRuntime(), 'dj', 'status')).rejects.toBeInstanceOf(NotAuthenticatedError);
+    await expect(run(makeDjRuntime(), 'dj', 'status')).rejects.toBeInstanceOf(
+      NotAuthenticatedError,
+    );
   });
 });
 
@@ -55,7 +64,18 @@ describe('sii dj historial/detalle commands (fake runtime, no SII)', () => {
         titulo: 'Sobre Base imponible de primera categoría y datos contables balance',
         dj: 1926,
         result: [
-          { key: 1001, codEstado: 2, estado: 'Aceptada', fecha: '2025-05-07T20:37:16', mes: null, mesNombre: null, folio: 599782, medioPresentacion: 'Formulario Electrónico', tipoDeclaracion: 'Rectificatoria', casos: 0 },
+          {
+            key: 1001,
+            codEstado: 2,
+            estado: 'Aceptada',
+            fecha: '2025-05-07T20:37:16',
+            mes: null,
+            mesNombre: null,
+            folio: 599782,
+            medioPresentacion: 'Formulario Electrónico',
+            tipoDeclaracion: 'Rectificatoria',
+            casos: 0,
+          },
         ],
       },
     ],
@@ -67,7 +87,18 @@ describe('sii dj historial/detalle commands (fake runtime, no SII)', () => {
         'Seccion B': {
           detalle2: {
             tabla: {
-              '02': { tipoCelda: 'dato', fila: { '04': { value: '12.345.678', colspan: 1, rowspan: 1, style: 'fw-valorCampo', contactoRut: false } } },
+              '02': {
+                tipoCelda: 'dato',
+                fila: {
+                  '04': {
+                    value: '12.345.678',
+                    colspan: 1,
+                    rowspan: 1,
+                    style: 'fw-valorCampo',
+                    contactoRut: false,
+                  },
+                },
+              },
             },
           },
         },

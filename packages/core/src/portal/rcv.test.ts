@@ -207,7 +207,9 @@ describe('RCV facade (fake session, synthetic envelopes, no SII)', () => {
 
   it('a server-side block (RateLimitError) propagates verbatim — NOT wrapped', async () => {
     const s = session(() => {
-      throw new RateLimitError('SII bloqueó temporalmente las consultas (HTTP 429). NO reintentes.');
+      throw new RateLimitError(
+        'SII bloqueó temporalmente las consultas (HTTP 429). NO reintentes.',
+      );
     });
     await expect(
       fetchRcvResumen(s, { rut: RUT, periodo: PERIODO, side: 'COMPRA' }),

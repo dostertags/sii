@@ -21,13 +21,17 @@ export function registerProfile(program: Command, runtime: Runtime): void {
       emit(res, () => {
         out(`Perfil — ${fmtRut(res.rut)}`);
         out(`  ${res.razonSocial ?? '—'}`);
-        out(`  ${res.tipoContribuyente ?? '—'}${res.subtipoContribuyente ? ` · ${res.subtipoContribuyente}` : ''}`);
+        out(
+          `  ${res.tipoContribuyente ?? '—'}${res.subtipoContribuyente ? ` · ${res.subtipoContribuyente}` : ''}`,
+        );
         out(`  Inicio de actividades: ${res.fechaInicioActividades ?? '—'}`);
         out('');
 
         out('Domicilio(s):');
         for (const d of res.direcciones) {
-          out(`  ${d.calle ?? '—'}, ${d.comuna ?? '—'}, ${d.region ?? '—'} (${d.tipoDomicilio ?? '—'})`);
+          out(
+            `  ${d.calle ?? '—'}, ${d.comuna ?? '—'}, ${d.region ?? '—'} (${d.tipoDomicilio ?? '—'})`,
+          );
           if (res.incluyoTerceros && d.rutPropietario) {
             out(`    Propietario: ${fmtRut(`${d.rutPropietario}-${d.dvPropietario}`)}`);
           }
@@ -45,7 +49,9 @@ export function registerProfile(program: Command, runtime: Runtime): void {
           }
           out(`Representantes (${res.representantes.length}):`);
           for (const r of res.representantes) {
-            out(`  ${fmtRut(`${r.rut}-${r.dv}`)}  ${r.nombre ?? '—'}${r.vigente === false ? ' [no vigente]' : ''}`);
+            out(
+              `  ${fmtRut(`${r.rut}-${r.dv}`)}  ${r.nombre ?? '—'}${r.vigente === false ? ' [no vigente]' : ''}`,
+            );
           }
         } else {
           out(

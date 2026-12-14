@@ -545,7 +545,11 @@ describe('ivaMensual composite (fakes, no SII)', () => {
   it('keeps the per-DTE-type breakdown at its RAW (un-netted) magnitude for both types', async () => {
     // porTipo exists so a contador can SEE where a mismatch is — netting it away would hide
     // the very row that explains the total.
-    const rt = makeRuntime({ compra: COMPRA_CON_NC_ENV, venta: VENTA_ENV, f29: f29Env(20000, 10000) });
+    const rt = makeRuntime({
+      compra: COMPRA_CON_NC_ENV,
+      venta: VENTA_ENV,
+      f29: f29Env(20000, 10000),
+    });
     await seed(rt);
 
     const res = await ivaMensual(rt, { periodo: '2026-06' });
@@ -557,7 +561,11 @@ describe('ivaMensual composite (fakes, no SII)', () => {
   });
 
   it('does NOT net the Nota de Crédito document COUNT — it is still one real document', async () => {
-    const rt = makeRuntime({ compra: COMPRA_CON_NC_ENV, venta: VENTA_ENV, f29: f29Env(20000, 10000) });
+    const rt = makeRuntime({
+      compra: COMPRA_CON_NC_ENV,
+      venta: VENTA_ENV,
+      f29: f29Env(20000, 10000),
+    });
     await seed(rt);
 
     const res = await ivaMensual(rt, { periodo: '2026-06' });

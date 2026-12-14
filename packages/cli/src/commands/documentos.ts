@@ -21,9 +21,8 @@ export function registerDocumentos(program: Command, runtime: Runtime): void {
     .action(async (codCarta: string, opts: { out: string }) => {
       const res = await descargarCartaPdf(runtime, { codCarta });
       await writeFile(opts.out, res.bytes);
-      emit(
-        { codCarta: res.codCarta, bytes: res.bytes.length, ruta: opts.out },
-        () => out(`PDF de la carta ${res.codCarta} guardado en ${opts.out} (${res.bytes.length} bytes).`),
+      emit({ codCarta: res.codCarta, bytes: res.bytes.length, ruta: opts.out }, () =>
+        out(`PDF de la carta ${res.codCarta} guardado en ${opts.out} (${res.bytes.length} bytes).`),
       );
     });
 }

@@ -182,7 +182,9 @@ describe('F29 facade (fake session, synthetic envelopes, no SII)', () => {
 
   it('a server-side block (RateLimitError) propagates verbatim — a fan-out must stop, not log "no es JSON" and keep firing', async () => {
     const blocked = session(() => {
-      throw new RateLimitError('SII bloqueó temporalmente las consultas (HTTP 429). NO reintentes.');
+      throw new RateLimitError(
+        'SII bloqueó temporalmente las consultas (HTTP 429). NO reintentes.',
+      );
     });
     await expect(fetchF29Estado(blocked, { rut: RUT, periodo: PERIODO })).rejects.toBeInstanceOf(
       RateLimitError,

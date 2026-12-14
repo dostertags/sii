@@ -7,7 +7,14 @@ const datos = (): unknown => ({
 });
 
 const ROW_2026 = {
-  data: [{ id: 1, titulo: 'Sobre Bienes Raíces Arrendados', dj: 1835, estados: { '2025': 'Observada', '2026': 'Aceptada' } }],
+  data: [
+    {
+      id: 1,
+      titulo: 'Sobre Bienes Raíces Arrendados',
+      dj: 1835,
+      estados: { '2025': 'Observada', '2026': 'Aceptada' },
+    },
+  ],
   errorMsg: null,
 };
 
@@ -36,7 +43,10 @@ describe('@dostertags/sii-mcp dj tools (in-memory client, fake runtime, no SII)'
     const client = await connect(makeRuntime());
     await client.callTool({ name: 'auth_login', arguments: {} });
     const res = await client.callTool({ name: 'dj_status', arguments: { years: 3 } });
-    const parsed = JSON.parse(toolText(res)) as { rows: { dj: number }[]; aniosConsultados: string[] };
+    const parsed = JSON.parse(toolText(res)) as {
+      rows: { dj: number }[];
+      aniosConsultados: string[];
+    };
     expect(parsed.rows.map((r) => r.dj)).toEqual([1835]);
     expect(parsed.aniosConsultados).toEqual(['2025', '2026']);
   });
@@ -56,7 +66,18 @@ describe('@dostertags/sii-mcp dj_historial / dj_detalle tools (in-memory client,
         titulo: 'Sobre Base imponible de primera categoría y datos contables balance',
         dj: 1926,
         result: [
-          { key: 1001, codEstado: 2, estado: 'Aceptada', fecha: '2025-05-07T20:37:16', mes: null, mesNombre: null, folio: 599782, medioPresentacion: 'Formulario Electrónico', tipoDeclaracion: 'Rectificatoria', casos: 0 },
+          {
+            key: 1001,
+            codEstado: 2,
+            estado: 'Aceptada',
+            fecha: '2025-05-07T20:37:16',
+            mes: null,
+            mesNombre: null,
+            folio: 599782,
+            medioPresentacion: 'Formulario Electrónico',
+            tipoDeclaracion: 'Rectificatoria',
+            casos: 0,
+          },
         ],
       },
     ],
@@ -68,7 +89,18 @@ describe('@dostertags/sii-mcp dj_historial / dj_detalle tools (in-memory client,
         'Seccion B': {
           detalle2: {
             tabla: {
-              '02': { tipoCelda: 'dato', fila: { '04': { value: '12.345.678', colspan: 1, rowspan: 1, style: 'fw-valorCampo', contactoRut: false } } },
+              '02': {
+                tipoCelda: 'dato',
+                fila: {
+                  '04': {
+                    value: '12.345.678',
+                    colspan: 1,
+                    rowspan: 1,
+                    style: 'fw-valorCampo',
+                    contactoRut: false,
+                  },
+                },
+              },
             },
           },
         },

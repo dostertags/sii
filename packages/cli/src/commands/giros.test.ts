@@ -28,7 +28,20 @@ describe('sii giros list command (fake runtime, no SII)', () => {
           rows: [
             ['Consulta Giros'],
             HEADERS,
-            ['Abril 2026', '9121778576', '21', '29', '25/06/2026', '20/05/2026', 'Vigente', 'CLP', '$0', '', '', ''],
+            [
+              'Abril 2026',
+              '9121778576',
+              '21',
+              '29',
+              '25/06/2026',
+              '20/05/2026',
+              'Vigente',
+              'CLP',
+              '$0',
+              '',
+              '',
+              '',
+            ],
           ],
         });
       }

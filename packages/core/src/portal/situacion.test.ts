@@ -32,7 +32,13 @@ describe('situación — cumplimiento Ley COT (opc=118)', () => {
         // Ligadura PUA real de SII: U+10019F = "ti"
         descripcion: 'no has presentado, a lo menos en \u{10019F}empo y forma',
       },
-      { atrCodigo: 'DQDT', cumple: 'NO', condicion: 'C', titulo: 'No tener denuncias', descripcion: 'x' },
+      {
+        atrCodigo: 'DQDT',
+        cumple: 'NO',
+        condicion: 'C',
+        titulo: 'No tener denuncias',
+        descripcion: 'x',
+      },
     ],
     historicos: null,
     estado: 'Cumple sus obligaciones tributarias',
@@ -69,9 +75,9 @@ describe('situación — cumplimiento Ley COT (opc=118)', () => {
   });
 
   it('una respuesta no-JSON es SituacionError, nunca un crash', async () => {
-    await expect(fetchCumplimientoCot(session({ '118': '<html>login</html>' }))).rejects.toBeInstanceOf(
-      SituacionError,
-    );
+    await expect(
+      fetchCumplimientoCot(session({ '118': '<html>login</html>' })),
+    ).rejects.toBeInstanceOf(SituacionError);
   });
 });
 
@@ -142,7 +148,9 @@ describe('situación — perfil del contribuyente (opc=112)', () => {
         fechaInicio: '19-06-2019',
       },
     ],
-    timbrajes: [{ codigo: 33, descripcion: 'FACTURA ELECTRONICA', fechaLegalizacion: '30-07-2026' }],
+    timbrajes: [
+      { codigo: 33, descripcion: 'FACTURA ELECTRONICA', fechaLegalizacion: '30-07-2026' },
+    ],
     // PII de terceros — el facade NO debe exponerlos (ADR-035).
     socios: [{ rut: 11111111, dv: '1', razonSocial: 'SOCIO UNO', participacionCapital: 50 }],
     representantes: [{ rut: 22222222, dv: '2', razonSocial: 'REPRESENTANTE LEGAL' }],

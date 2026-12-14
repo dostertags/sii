@@ -13,7 +13,12 @@
 // "solo lectura" rule for this spike).
 import { z } from 'zod';
 import { HOSTS, LOGIN_HOST } from '../config/index.js';
-import { CarpetaTributariaError, NotAuthenticatedError, RateLimitError, SessionExpiredError } from '../errors/index.js';
+import {
+  CarpetaTributariaError,
+  NotAuthenticatedError,
+  RateLimitError,
+  SessionExpiredError,
+} from '../errors/index.js';
 import type { Rut } from '../rut/index.js';
 import type { PortalSession } from '../seams/index.js';
 
@@ -24,7 +29,9 @@ const HEADERS: Record<string, string> = { Accept: 'application/json' };
  *  Parsed from `carpParametros`, a JSON-ENCODED STRING on the wire (ADR-033). Only observed for
  *  `carpTipo: 1` ("Solicitar Credito") — the key set for other tipos is unconfirmed, so this is
  *  a tolerant bag of unknown booleans/numbers, not a closed shape. */
-export type CarpetaTributariaParametros = Readonly<Record<string, boolean | number | string | null>>;
+export type CarpetaTributariaParametros = Readonly<
+  Record<string, boolean | number | string | null>
+>;
 
 /** One issued Carpeta Tributaria Regular. `receptorNombre`/`receptorRut`/`receptorDv` are the
  *  DECLARED RECIPIENT of the dossier — the taxpayer itself when self-addressed, or a THIRD

@@ -36,14 +36,28 @@ describe('DJ estado facade (fake session, synthetic JSON, no SII)', () => {
     const session = new FakePortalSession({
       requestJson: () => ({
         data: [
-          { id: 134384543, titulo: 'Sobre Bienes Raíces Arrendados', dj: 1835, estados: { '2025': 'Observada', '2026': 'Aceptada' } },
-          { id: 106094753, titulo: 'Sobre balance de 8 columnas y otros antecedentes.', dj: 1847, estados: { '2024': 'Observada' } },
+          {
+            id: 134384543,
+            titulo: 'Sobre Bienes Raíces Arrendados',
+            dj: 1835,
+            estados: { '2025': 'Observada', '2026': 'Aceptada' },
+          },
+          {
+            id: 106094753,
+            titulo: 'Sobre balance de 8 columnas y otros antecedentes.',
+            dj: 1847,
+            estados: { '2024': 'Observada' },
+          },
         ],
         errorMsg: null,
       }),
     });
 
-    const res = await fetchDjEstadoAnual(session, { rut: RUT, periodo: Anio.parse('2026') }, noPace);
+    const res = await fetchDjEstadoAnual(
+      session,
+      { rut: RUT, periodo: Anio.parse('2026') },
+      noPace,
+    );
 
     expect(res).toMatchObject({ rut: '11111111-1', periodo: '2026' });
     expect(res.rows).toHaveLength(2);
@@ -60,12 +74,18 @@ describe('DJ estado facade (fake session, synthetic JSON, no SII)', () => {
   it('a DJ with no obligation for a given año simply omits that key from `estados` — never null/0', async () => {
     const session = new FakePortalSession({
       requestJson: () => ({
-        data: [{ id: 1, titulo: 'X', dj: 1926, estados: { '2024': 'Aceptada', '2025': 'Aceptada' } }],
+        data: [
+          { id: 1, titulo: 'X', dj: 1926, estados: { '2024': 'Aceptada', '2025': 'Aceptada' } },
+        ],
         errorMsg: null,
       }),
     });
 
-    const res = await fetchDjEstadoAnual(session, { rut: RUT, periodo: Anio.parse('2026') }, noPace);
+    const res = await fetchDjEstadoAnual(
+      session,
+      { rut: RUT, periodo: Anio.parse('2026') },
+      noPace,
+    );
 
     expect(res.rows[0]?.estados).not.toHaveProperty('2026');
     expect(Object.keys(res.rows[0]?.estados ?? {})).toEqual(['2024', '2025']);
@@ -73,7 +93,10 @@ describe('DJ estado facade (fake session, synthetic JSON, no SII)', () => {
 
   it('an out-of-range periodo (SII\'s own "out of range" shape) raises DjError with the verbatim message', async () => {
     const session = new FakePortalSession({
-      requestJson: () => ({ data: null, errorMsg: 'Se ha generado un error en getDjIntegralAnual' }),
+      requestJson: () => ({
+        data: null,
+        errorMsg: 'Se ha generado un error en getDjIntegralAnual',
+      }),
     });
 
     await expect(
@@ -86,7 +109,10 @@ describe('DJ estado facade (fake session, synthetic JSON, no SII)', () => {
 
   it('the malformed-body error shape (`error`, not `errorMsg`) also raises DjError verbatim', async () => {
     const session = new FakePortalSession({
-      requestJson: () => ({ error: 'Error en el formato del cuerpo de la solicitud. Verifique los tipos de datos enviados.' }),
+      requestJson: () => ({
+        error:
+          'Error en el formato del cuerpo de la solicitud. Verifique los tipos de datos enviados.',
+      }),
     });
 
     await expect(
@@ -97,12 +123,23 @@ describe('DJ estado facade (fake session, synthetic JSON, no SII)', () => {
   it('estado values pass through verbatim — no closed enum, an unobserved value survives', async () => {
     const session = new FakePortalSession({
       requestJson: () => ({
-        data: [{ id: 1, titulo: 'X', dj: 1948, estados: { '2025': 'Rechazada (nunca observado en vivo)' } }],
+        data: [
+          {
+            id: 1,
+            titulo: 'X',
+            dj: 1948,
+            estados: { '2025': 'Rechazada (nunca observado en vivo)' },
+          },
+        ],
         errorMsg: null,
       }),
     });
 
-    const res = await fetchDjEstadoAnual(session, { rut: RUT, periodo: Anio.parse('2026') }, noPace);
+    const res = await fetchDjEstadoAnual(
+      session,
+      { rut: RUT, periodo: Anio.parse('2026') },
+      noPace,
+    );
 
     expect(res.rows[0]?.estados['2025']).toBe('Rechazada (nunca observado en vivo)');
   });
@@ -157,7 +194,11 @@ describe('DJ historial facade — getDjIntegralAnualDetalle (ADR-031, fake sessi
       }),
     });
 
-    const res = await fetchDjHistorialAnual(session, { rut: RUT, periodo: Anio.parse('2025') }, noPace);
+    const res = await fetchDjHistorialAnual(
+      session,
+      { rut: RUT, periodo: Anio.parse('2025') },
+      noPace,
+    );
 
     expect(session.lastRequest?.options?.body).toEqual({ periodo: 2025 }); // NUMBER, not '2025'
     expect(res.rows).toHaveLength(1);
@@ -198,16 +239,46 @@ describe('DJ detalle facade — detalle (ADR-031, fake session, no SII)', () => 
               '01': {
                 tipoCelda: 'cabecera',
                 fila: {
-                  '00': { value: 'N°', colspan: 1, rowspan: 1, style: 'fw-descripcionCampoCenter', contactoRut: false },
-                  '04': { value: 'Monto del ajuste', colspan: 1, rowspan: 1, style: 'fw-descripcionCampoCenter', contactoRut: false },
+                  '00': {
+                    value: 'N°',
+                    colspan: 1,
+                    rowspan: 1,
+                    style: 'fw-descripcionCampoCenter',
+                    contactoRut: false,
+                  },
+                  '04': {
+                    value: 'Monto del ajuste',
+                    colspan: 1,
+                    rowspan: 1,
+                    style: 'fw-descripcionCampoCenter',
+                    contactoRut: false,
+                  },
                 },
               },
               '02': {
                 tipoCelda: 'dato',
                 fila: {
-                  '00': { value: '1', colspan: 1, rowspan: 1, style: 'fw-descripcionCampo', contactoRut: false },
-                  '04': { value: '12.345.678', colspan: 1, rowspan: 1, style: 'fw-valorCampo', contactoRut: false },
-                  '05': { value: 'SYNTHETIC RUT 11.111.111-1', colspan: 1, rowspan: 1, style: 'fw-valorCampo', contactoRut: true },
+                  '00': {
+                    value: '1',
+                    colspan: 1,
+                    rowspan: 1,
+                    style: 'fw-descripcionCampo',
+                    contactoRut: false,
+                  },
+                  '04': {
+                    value: '12.345.678',
+                    colspan: 1,
+                    rowspan: 1,
+                    style: 'fw-valorCampo',
+                    contactoRut: false,
+                  },
+                  '05': {
+                    value: 'SYNTHETIC RUT 11.111.111-1',
+                    colspan: 1,
+                    rowspan: 1,
+                    style: 'fw-valorCampo',
+                    contactoRut: true,
+                  },
                 },
               },
             },
@@ -259,10 +330,13 @@ describe('DJ detalle facade — detalle (ADR-031, fake session, no SII)', () => 
     expect(tabla.filas['01']?.celdas['04']).toMatchObject({ value: 'Monto del ajuste' });
     // The "dato" row's monto sits at the SAME column index as the cabecera's label — the caller
     // aligns them by key, this facade does not reinterpret which column means what.
-    expect(tabla.filas['02']?.celdas['04']).toMatchObject({ value: '12.345.678', contactoRut: false });
+    expect(tabla.filas['02']?.celdas['04']).toMatchObject({
+      value: '12.345.678',
+      contactoRut: false,
+    });
   });
 
-  it('redacts value when contactoRut:true — SII\'s own PII flag, honored (ADR-031)', async () => {
+  it("redacts value when contactoRut:true — SII's own PII flag, honored (ADR-031)", async () => {
     const session = new FakePortalSession({ requestJson: () => DETALLE_BODY });
 
     const res = await fetchDjDetalle(

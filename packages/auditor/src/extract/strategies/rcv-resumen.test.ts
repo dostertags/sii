@@ -145,9 +145,9 @@ describe('the natural key comes from dataCabecera', () => {
     );
     const record = out.records[0];
     expect(record?.value.side).toBeNull();
-    expect(record?.signals.some((s) => s.code === 'out_of_observed_range' && s.field === 'side')).toBe(
-      true,
-    );
+    expect(
+      record?.signals.some((s) => s.code === 'out_of_observed_range' && s.field === 'side'),
+    ).toBe(true);
   });
 
   it('rejects a non-YYYYMM período', async () => {
@@ -166,7 +166,9 @@ describe('internal totals', () => {
     const out = await run(envelope([row33, row61], { totDocRes: 99 }));
     const record = out.records[0];
     expect(
-      record?.signals.some((s) => s.code === 'internal_total_mismatch' && s.field === 'totalDocumentos'),
+      record?.signals.some(
+        (s) => s.code === 'internal_total_mismatch' && s.field === 'totalDocumentos',
+      ),
     ).toBe(true);
     // A total that disagrees with its own rows is severe: below the threshold, to a human.
     expect(record?.confidence).toBeLessThan(REVIEW_THRESHOLD);
@@ -180,9 +182,7 @@ describe('internal totals', () => {
 
 describe('confidence signals', () => {
   it('flags an alias fallback when SII renames a key', async () => {
-    const out = await run(
-      envelope([{ ...row33, rsmnMntNeto: undefined, mntNeto: 13262969 }]),
-    );
+    const out = await run(envelope([{ ...row33, rsmnMntNeto: undefined, mntNeto: 13262969 }]));
     const record = out.records[0];
     expect(record?.value.tipos['33']?.montoNeto).toBe(13262969);
     expect(record?.signals.some((s) => s.code === 'alias_fallback')).toBe(true);
@@ -231,7 +231,11 @@ describe('failures', () => {
     });
     expect(out.failures).toHaveLength(0);
     expect(out.records).toHaveLength(1);
-    expect(out.records[0]?.value).toMatchObject({ periodo: '202607', side: 'VENTA', totalTipos: 0 });
+    expect(out.records[0]?.value).toMatchObject({
+      periodo: '202607',
+      side: 'VENTA',
+      totalTipos: 0,
+    });
   });
 
   it('carries provenance on a failure', async () => {
@@ -244,13 +248,17 @@ describe('failures', () => {
 describe('PII', () => {
   it('reads ONLY período and operación from dataCabecera — the own-RUT fields stay out', async () => {
     const out = await run(
-      envelope([row33], {}, {
-        dcvPtributario: '202608',
-        dcvOperacion: 'COMPRA',
-        // Synthetic RUT (CONVENTIONS: tests never carry real PII).
-        dcvRutEmisor: 11111111,
-        dcvDvEmisor: '1',
-      }),
+      envelope(
+        [row33],
+        {},
+        {
+          dcvPtributario: '202608',
+          dcvOperacion: 'COMPRA',
+          // Synthetic RUT (CONVENTIONS: tests never carry real PII).
+          dcvRutEmisor: 11111111,
+          dcvDvEmisor: '1',
+        },
+      ),
     );
     const serialised = JSON.stringify(out.records[0]?.value);
     expect(out.records[0]?.value.periodo).toBe('202608');

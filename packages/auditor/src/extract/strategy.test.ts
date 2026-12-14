@@ -84,7 +84,9 @@ describe('registerCoreStrategies', () => {
     ).toEqual(['f29-propuesta']);
     expect(
       registry
-        .match(manifest('https://www4.sii.cl/consdcvinternetui/services/data/facadeService/getResumen'))
+        .match(
+          manifest('https://www4.sii.cl/consdcvinternetui/services/data/facadeService/getResumen'),
+        )
         .map((s) => s.id),
     ).toEqual(['rcv-resumen']);
 

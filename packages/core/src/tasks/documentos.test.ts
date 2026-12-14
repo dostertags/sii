@@ -89,7 +89,9 @@ describe('descargarCartaPdf (fakes, no SII)', () => {
       portal: new FakePortalDriver({}),
     };
 
-    await expect(descargarCartaPdf(rt, { codCarta: '000483' })).rejects.toThrow(NotAuthenticatedError);
+    await expect(descargarCartaPdf(rt, { codCarta: '000483' })).rejects.toThrow(
+      NotAuthenticatedError,
+    );
     expect(entries(rt).at(-1)).toMatchObject({ action: 'descargar_carta_pdf', result: 'failed' });
   });
 });

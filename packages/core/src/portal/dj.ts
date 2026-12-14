@@ -8,7 +8,12 @@
 // EXISTING `PortalSession.requestJson` seam; no new primitive needed.
 import { z } from 'zod';
 import { HOSTS, LOGIN_HOST } from '../config/index.js';
-import { DjError, NotAuthenticatedError, RateLimitError, SessionExpiredError } from '../errors/index.js';
+import {
+  DjError,
+  NotAuthenticatedError,
+  RateLimitError,
+  SessionExpiredError,
+} from '../errors/index.js';
 import type { Anio } from '../periodo/index.js';
 import type { Rut } from '../rut/index.js';
 import type { PortalSession } from '../seams/index.js';
@@ -108,7 +113,9 @@ async function bootstrapAndPost(
   } catch (e) {
     // Session death and a server-side block are both actionable — never rewrapped (ADR-004).
     if (e instanceof NotAuthenticatedError || e instanceof RateLimitError) throw e;
-    throw new DjError('Respuesta inesperada de SII (no es JSON) al consultar declaraciones juradas.');
+    throw new DjError(
+      'Respuesta inesperada de SII (no es JSON) al consultar declaraciones juradas.',
+    );
   }
 }
 
@@ -381,28 +388,32 @@ export async function fetchDjDetalle(
     pace,
   );
   if (!hasKnownEnvelopeKey(raw, ['data', 'errorMsg', 'error'])) {
-    throw new DjError('Respuesta inesperada de SII (formato no reconocido) al consultar el detalle de la declaración jurada.');
+    throw new DjError(
+      'Respuesta inesperada de SII (formato no reconocido) al consultar el detalle de la declaración jurada.',
+    );
   }
   const err = envelopeError(raw);
   if (err) throw new DjError(err);
   const parsed = DetalleEnvelope.safeParse(raw);
   const listDetalle = parsed.success ? (parsed.data.data?.listDetalle ?? {}) : {};
-  const secciones: DjSeccion[] = Object.entries(listDetalle).map(([nombreSeccion, tablasPorNombre]) => ({
-    nombre: nombreSeccion,
-    tablas: Object.entries(tablasPorNombre).map(([nombreTabla, t]) => ({
-      nombre: nombreTabla,
-      filas: Object.fromEntries(
-        Object.entries(t.tabla ?? {}).map(([filaIdx, f]) => [
-          filaIdx,
-          {
-            tipoCelda: asStr(f.tipoCelda),
-            celdas: Object.fromEntries(
-              Object.entries(f.fila ?? {}).map(([celdaIdx, c]) => [celdaIdx, projectCelda(c)]),
-            ),
-          } satisfies DjFila,
-        ]),
-      ),
-    })),
-  }));
+  const secciones: DjSeccion[] = Object.entries(listDetalle).map(
+    ([nombreSeccion, tablasPorNombre]) => ({
+      nombre: nombreSeccion,
+      tablas: Object.entries(tablasPorNombre).map(([nombreTabla, t]) => ({
+        nombre: nombreTabla,
+        filas: Object.fromEntries(
+          Object.entries(t.tabla ?? {}).map(([filaIdx, f]) => [
+            filaIdx,
+            {
+              tipoCelda: asStr(f.tipoCelda),
+              celdas: Object.fromEntries(
+                Object.entries(f.fila ?? {}).map(([celdaIdx, c]) => [celdaIdx, projectCelda(c)]),
+              ),
+            } satisfies DjFila,
+          ]),
+        ),
+      })),
+    }),
+  );
   return { rut: rut.canonical, periodo, dj, key, secciones };
 }

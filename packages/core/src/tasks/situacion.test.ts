@@ -38,7 +38,11 @@ const FIXTURES: Record<string, unknown> = {
   },
   '22': {
     atributos: [
-      { atrCodigo: 'M14A', descAtrCodigo: 'REGIMEN GENERAL SEMI INTEGRADO (14A)', fechaInicio: '01-01-2022' },
+      {
+        atrCodigo: 'M14A',
+        descAtrCodigo: 'REGIMEN GENERAL SEMI INTEGRADO (14A)',
+        fechaInicio: '01-01-2022',
+      },
     ],
   },
 };

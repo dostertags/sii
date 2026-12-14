@@ -247,7 +247,9 @@ function periodosEnRango(desde: Periodo, hasta: Periodo): Periodo[] {
 /** Pick the declaración whose total is the month's headline: the vigente one (estadoId 1 /
  *  estado "Vigente"), else the first record. Exported so `renta` selects the SAME declaración —
  *  a `folio !== null` pick would match a saved-only draft (folio 0) or a superseded rectificada. */
-export function declaracionVigente(decls: readonly DeclaracionEstadoF29[]): DeclaracionEstadoF29 | null {
+export function declaracionVigente(
+  decls: readonly DeclaracionEstadoF29[],
+): DeclaracionEstadoF29 | null {
   return (
     decls.find((d) => d.estadoId === 1 || (d.estado ?? '').toLowerCase().includes('vigente')) ??
     decls[0] ??

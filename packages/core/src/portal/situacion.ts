@@ -161,7 +161,9 @@ const RegimenSchema = z
   })
   .loose();
 
-export async function fetchRegimenes(session: PortalSession): Promise<readonly RegimenTributario[]> {
+export async function fetchRegimenes(
+  session: PortalSession,
+): Promise<readonly RegimenTributario[]> {
   const raw = await post(session, '22', 'consultar el régimen tributario');
   const parsed = RegimenSchema.safeParse(raw);
   if (!parsed.success) {

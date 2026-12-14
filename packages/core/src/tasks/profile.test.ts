@@ -96,7 +96,11 @@ describe('profile (fakes, no SII)', () => {
     expect(res.socios).toEqual([]);
     expect(res.representantes).toEqual([]);
     expect(res.conteos).toEqual({ socios: 1, representantes: 1, direcciones: 1 });
-    expect(res.direcciones[0]).toMatchObject({ calle: 'CALLE SECRETA 123', rutPropietario: null, dvPropietario: null });
+    expect(res.direcciones[0]).toMatchObject({
+      calle: 'CALLE SECRETA 123',
+      rutPropietario: null,
+      dvPropietario: null,
+    });
     const json = JSON.stringify(res);
     expect(json).not.toContain('SOCIO SECRETO');
     expect(json).not.toContain('44444444');

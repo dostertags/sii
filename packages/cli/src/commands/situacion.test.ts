@@ -11,9 +11,17 @@ const FIXTURES: Record<string, unknown> = {
       fechaInicioActividades: '2019-06-19 00:00:00.0',
     },
     actEcos: [
-      { codigo: 466302, descripcion: 'VENTA MATERIALES', categoriaTributaria: 1, afectoIva: 'S', fechaInicio: '19-06-2019' },
+      {
+        codigo: 466302,
+        descripcion: 'VENTA MATERIALES',
+        categoriaTributaria: 1,
+        afectoIva: 'S',
+        fechaInicio: '19-06-2019',
+      },
     ],
-    timbrajes: [{ codigo: 33, descripcion: 'FACTURA ELECTRONICA', fechaLegalizacion: '30-07-2026' }],
+    timbrajes: [
+      { codigo: 33, descripcion: 'FACTURA ELECTRONICA', fechaLegalizacion: '30-07-2026' },
+    ],
     socios: [{ rut: 22222222, razonSocial: 'SOCIO SECRETO' }],
     representantes: [],
     direcciones: [],
@@ -24,7 +32,11 @@ const FIXTURES: Record<string, unknown> = {
   },
   '22': {
     atributos: [
-      { atrCodigo: 'M14A', descAtrCodigo: 'REGIMEN GENERAL SEMI INTEGRADO (14A)', fechaInicio: '01-01-2022' },
+      {
+        atrCodigo: 'M14A',
+        descAtrCodigo: 'REGIMEN GENERAL SEMI INTEGRADO (14A)',
+        fechaInicio: '01-01-2022',
+      },
     ],
   },
 };
@@ -39,7 +51,8 @@ describe('sii situacion command (fake runtime, no SII)', () => {
       restoreSession: {
         landingUrl: HOSTS.miSii,
         evaluate: datos,
-        requestForm: (_url, options) => JSON.stringify(FIXTURES[options?.form?.['opc'] ?? ''] ?? {}),
+        requestForm: (_url, options) =>
+          JSON.stringify(FIXTURES[options?.form?.['opc'] ?? ''] ?? {}),
       },
     }),
   });

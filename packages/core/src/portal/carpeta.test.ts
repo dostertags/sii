@@ -68,7 +68,11 @@ describe('carpeta tributaria facade (fake session, synthetic JSON, no SII)', () 
         receptorDv: '7',
         estado: 1,
         fechaAnulacion: null,
-        parametros: { representanteLegal: true, periodoFormulario29: 36, periodoCarpetaTributaria: 365 },
+        parametros: {
+          representanteLegal: true,
+          periodoFormulario29: 36,
+          periodoCarpetaTributaria: 365,
+        },
       }),
     ]);
     const session = new FakePortalSession({ requestJson: () => JSON.parse(body) });
@@ -136,7 +140,10 @@ describe('carpeta tributaria facade (fake session, synthetic JSON, no SII)', () 
 
     const res = await fetchCarpetaTributariaHistorial(session, { rut: RUT }, noPace);
 
-    expect(res.items[0]).toMatchObject({ receptorNombre: 'MARTA CONTACTO BANCARIO', receptorRut: '26594257' });
+    expect(res.items[0]).toMatchObject({
+      receptorNombre: 'MARTA CONTACTO BANCARIO',
+      receptorRut: '26594257',
+    });
   });
 
   it('an empty historial is a clean 0-item result, not an error', async () => {
@@ -166,15 +173,15 @@ describe('carpeta tributaria facade (fake session, synthetic JSON, no SII)', () 
 
   it('a dead session (goto lands on the login host) raises SessionExpiredError', async () => {
     const session = new FakePortalSession({ landingUrl: 'https://zeusr.sii.cl/AUT2000/x.html' });
-    await expect(fetchCarpetaTributariaHistorial(session, { rut: RUT }, noPace)).rejects.toBeInstanceOf(
-      SessionExpiredError,
-    );
+    await expect(
+      fetchCarpetaTributariaHistorial(session, { rut: RUT }, noPace),
+    ).rejects.toBeInstanceOf(SessionExpiredError);
   });
 
   it('a non-JSON / non-array response raises CarpetaTributariaError', async () => {
     const session = new FakePortalSession({ requestJson: () => ({ unexpected: 'shape' }) });
-    await expect(fetchCarpetaTributariaHistorial(session, { rut: RUT }, noPace)).rejects.toBeInstanceOf(
-      CarpetaTributariaError,
-    );
+    await expect(
+      fetchCarpetaTributariaHistorial(session, { rut: RUT }, noPace),
+    ).rejects.toBeInstanceOf(CarpetaTributariaError);
   });
 });
