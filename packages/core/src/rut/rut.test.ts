@@ -34,4 +34,11 @@ describe('Rut', () => {
   it('equals compares body + dv across formats', () => {
     expect(Rut.parse('20000042-0').equals(Rut.parse('20.000.042-0'))).toBe(true);
   });
+  it.each([
+    '9007199254740992-5',
+    '9007199254740993-5',
+    '999999999999999999999999999999-0',
+  ])('rejects RUT with an unsafe body: %s', (input) => {
+    expect(() => Rut.parse(input)).toThrow(ValidationError);
+  });
 });

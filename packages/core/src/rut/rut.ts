@@ -37,6 +37,11 @@ export class Rut {
       throw new ValidationError(`RUT inválido: "${input}"`);
     }
     const body = Number(bodyStr);
+
+    if (!Number.isSafeInteger(body)) {
+      throw new ValidationError(`RUT inválido: "${input}"`);
+    }
+
     const expected = computeDv(body);
     if (expected !== dv) {
       throw new ValidationError(`RUT con DV inválido: "${input}" (esperado -${expected})`);
